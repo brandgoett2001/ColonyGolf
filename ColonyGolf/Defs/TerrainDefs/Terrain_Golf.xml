@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Groups the golf floors into one dropdown in Architect > Golf. -->
+  <DesignatorDropdownGroupDef>
+    <defName>ColonyGolf_GolfTerrain</defName>
+    <label>golf terrain</label>
+  </DesignatorDropdownGroupDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_TeeBox</defName>
+    <label>tee box</label>
+    <description>Short, perfectly level turf for the tee. Tee shots hit from here fly a little farther and straighter.
+
+Golf terrain: paint it under and around a golf tee.</description>
+    <texturePath>Terrain/ColonyGolf/TeeBox</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>154</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2200</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <holdSnowOrSand>false</holdSnowOrSand>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>160</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Fairway</defName>
+    <label>fairway</label>
+    <description>Neatly mown grass. Balls landing on the fairway roll out a long way, and shots from here are clean.
+
+Golf terrain: paint the path from the tee toward the green.</description>
+    <texturePath>Terrain/ColonyGolf/Fairway</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>152</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2201</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+
+  <!-- Fairway stripe variants. Not built directly: the mod swaps painted fairway
+       to the variant whose stripes follow the nearest tee-to-hole line. -->
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Fairway_H</defName>
+    <label>fairway</label>
+    <description>Neatly mown grass. Balls landing on the fairway roll out a long way, and shots from here are clean.
+
+Golf terrain: paint the path from the tee toward the green.</description>
+    <texturePath>Terrain/ColonyGolf/Fairway_H</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>151</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+      <li>ColonyGolfFairwayVariant</li>
+    </tags>
+  </TerrainDef>
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Fairway_D1</defName>
+    <label>fairway</label>
+    <description>Neatly mown grass. Balls landing on the fairway roll out a long way, and shots from here are clean.
+
+Golf terrain: paint the path from the tee toward the green.</description>
+    <texturePath>Terrain/ColonyGolf/Fairway_D1</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>149</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+      <li>ColonyGolfFairwayVariant</li>
+    </tags>
+  </TerrainDef>
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Fairway_D2</defName>
+    <label>fairway</label>
+    <description>Neatly mown grass. Balls landing on the fairway roll out a long way, and shots from here are clean.
+
+Golf terrain: paint the path from the tee toward the green.</description>
+    <texturePath>Terrain/ColonyGolf/Fairway_D2</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>148</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+      <li>ColonyGolfFairwayVariant</li>
+    </tags>
+  </TerrainDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Rough</defName>
+    <label>rough</label>
+    <description>Long, shaggy grass. Balls that land here stop almost dead, and shots out of it are shorter and less accurate.
+
+Golf terrain: paint along the edges of your fairways.</description>
+    <texturePath>Terrain/ColonyGolf/Rough</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>146</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2202</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>80</WorkToBuild>
+      <Beauty>0</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_PuttingGreen</defName>
+    <label>putting green</label>
+    <description>Ultra-short, smooth grass. Putts roll true here, so golfers sink more of them, and they can putt from farther away.
+
+Golf terrain: paint it around a golf hole.</description>
+    <texturePath>Terrain/ColonyGolf/PuttingGreen</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>156</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>0</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2203</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <holdSnowOrSand>false</holdSnowOrSand>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <Beauty>2</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_Bunker</defName>
+    <label>bunker sand</label>
+    <description>A sand trap. Balls plug in the sand and don't roll, and getting out is hard: shots are short and wild, and sometimes the ball stays in the bunker.
+
+Golf terrain: a hazard to guard greens and fairways.</description>
+    <texturePath>Terrain/ColonyGolf/Bunker</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>155</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>2</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2204</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>true</takeFootprints>
+    <holdSnowOrSand>false</holdSnowOrSand>
+    <affordances>
+      <li>Light</li>
+    </affordances>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>0</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+  <TerrainDef>
+    <fertility>0</fertility>
+    <defName>ColonyGolf_WaterHazard</defName>
+    <label>water hazard</label>
+    <description>A shallow decorative pond. A ball that lands or rolls into it is lost: the golfer takes a one-stroke penalty and drops a new ball nearby. Colonists can wade through it, but slowly.
+
+Golf terrain: a hazard to carry the ball over.</description>
+    <texturePath>Terrain/ColonyGolf/WaterHazard</texturePath>
+    <edgeType>Fade</edgeType>
+    <renderPrecedence>153</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>14</pathCost>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <designatorDropdown>ColonyGolf_GolfTerrain</designatorDropdown>
+    <uiOrder>2205</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructDirt</constructEffect>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <takeFootprints>false</takeFootprints>
+    <holdSnowOrSand>false</holdSnowOrSand>
+    <takeSplashes>true</takeSplashes>
+    <affordances />
+    <statBases>
+      <WorkToBuild>250</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <tags>
+      <li>ColonyGolfTerrain</li>
+    </tags>
+  </TerrainDef>
+
+</Defs>

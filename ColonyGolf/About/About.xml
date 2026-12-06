@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Colony Golf</name>
+  <author>Krab Shack Games</author>
+  <packageId>krabshack.golf</packageId>
+  <modVersion>1.0.1</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Your colonists deserve a round of golf.
+
+Build a golf tee and a golf hole (Architect > Golf) and your colonists will play in their free time: they tee off, walk after the ball shot by shot, and sink the putt.
+
+Features:
+- Golf tee and golf hole buildings. A tee links to the nearest hole, or pick one with "Link to hole". Par 3, 4 or 5 is set by distance. Rotate the tee markers, change their colors, and change the flag color (or take the flag out).
+- Build a real course: paint tee boxes, fairways, rough, putting greens, bunkers and water hazards (Architect > Golf > golf terrain). Every shot is played from where the ball really lies: fairways roll out, rough eats distance, bunkers are hard to escape, water costs a penalty stroke and a drop, and greens make putts easier. Fairway mowing stripes follow the direction of each hole. Golf still works on plain ground.
+- Courses: number up to 9 tees with "Course hole" (or auto-number them) and colonists play the whole course in order as a round. Unnumbered tees stay as practice holes.
+- Watch every shot: the ball flies in an arc with a shadow, rolls out, plinks into the cup, splashes into water or thuds into sand, with its own sound effects.
+- Every colonist has a golf level from 0 to 20 that grows with each hole played. Manipulation drives distance and putting; Sight drives aim.
+- The rare Golf Enthusiast trait: plays more often, enjoys golf more and learns faster.
+- The colony's best golfer is the Colony Champion, with a crown on the leaderboard and a mood boost. The champion and the leaderboard are ranked by current form: the average score over each golfer's last 18 holes (9 holes to qualify).
+- Mood boosts for good holes and full rounds, a letter for a hole in one, hole and course records, best rounds, and a colony golf leaderboard.
+- If a colonist stops a round early, a message tells you why.
+- Golf tournaments: hold one from a course tee or the leaderboard (or let the colony organize one now and then). Colonists take turns playing a full round in pairs, with a live scoreboard, pauses for raids and nightfall, and a results letter. The winner gets an engraved trophy to display and a big mood boost; players and spectators get smaller ones.
+- Golf club sets: craft them at a crafting spot or smithy. Better quality hits farther and straighter and putts better; colonists without a set play with improvised clubs. Masterwork and legendary sets are a joy to swing. Worn in their own slot, so they never replace other gear.
+- Golf carts: golfers starting a course round nearby ride a cart between holes, 60% faster. Several carts can be in use at once.
+- Tournament History: a proper window of every past tournament, with a color-coded hole-by-hole scorecard.
+- Course pieces: trees and hedges knock down low shots (golfers aim around them), dogleg corners bend holes, plus yardage markers, ball washers and hedges.
+- Clubhouse: a golf scoreboard or golf bag rack makes a room a clubhouse (trophies make it nicer), where golfers relax after a round for a mood boost.
+- Weather: the wind pushes the ball for as long as it's in the air (long drives drift, putts don't) and golfers aim off to cancel part of it, a windsock (Architect > Golf) and wind arrows show it, wet ground slows greens and shortens roll, fog shortens and scatters shots, deep snow stops a ball short, and thunderstorms and extreme cold or heat keep golfers indoors. Tournaments are postponed, never cancelled, and pick up afterward.
+- Seasonal majors: the Spring Open, Summer Championship, Autumn Classic and Winter Invitational, one per season, each with its own gold trophy and a MAJOR tag in Tournament History.
+- Visiting golfers: now and then 1 to 3 golfers from a friendly or neutral faction walk in to play your course. They borrow clubs from a golf bag rack, play a full round with the same shots, wind and weather as your colonists, and their scores go on the scorecard marked as visitors. When they leave they pay a silver green fee and you gain goodwill, with tips for a great round, a hole in one or a beautiful course. Better courses (more holes, a clubhouse, trees and hedges, real greens, tidy and in good repair) bring them more often. Keep them safe, fed and rested and keep the course clean, or they leave unhappy. Send your best golfer to challenge one to a match for bragging rights. Visitors can be turned off, and their frequency and green fees tuned, in the mod settings.
+- Golf personalities: colonists cheer a hole in one they see, sulk after a bad round (Abrasive and Volatile colonists take it worse), grumble when someone takes their champion title, banter and trash talk on the course (with hundreds of line combinations), and the top two golfers become rivals.
+
+Golf level is tracked by the mod itself (not as a new vanilla skill), so it is safe with other mods and safe to add to an existing save.
+
+Sound effects are original and CC0 (see LICENSE-Sounds.txt).
+
+Version 1.0. Works with RimWorld 1.6 and 1.7, and no other mods or DLC are needed. Safe to add to a save that is already running. Options > Mod settings > Colony Golf has the visiting golfers settings. Bug reports and ideas are welcome on the Workshop page.</description>
+</ModMetaData>

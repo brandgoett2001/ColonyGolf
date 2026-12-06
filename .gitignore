@@ -1,0 +1,20 @@
+# Build intermediates
+**/obj/
+**/bin/
+*.user
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local / draft artifacts (not part of the public source)
+.refcache/
+*.zip
+previews/
+art/previews/
+
+# OS
+.DS_Store
+Thumbs.db

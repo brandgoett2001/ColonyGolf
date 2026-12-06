@@ -1,0 +1,121 @@
+[h1]Colony Golf[/h1]
+[b]Your colonists deserve a round of golf.[/b] Build a course, level up your golfers, run tournaments, and welcome visiting pros, all with real shots you can watch fly, bounce and drop.
+
+[b]Works with RimWorld 1.6 and 1.7. No other mods or DLC needed. Safe to add to a game that is already running.[/b]
+
+[hr][/hr]
+
+[h2]What you get[/h2]
+
+[b]Build a real course[/b]
+[list]
+[*] Golf tee and golf hole buildings. A tee links to the nearest hole, or pick one yourself. Par 3, 4 or 5 is set by distance.
+[*] Number up to 9 tees as course holes and colonists play the whole course in order as a round. Unnumbered tees stay as practice holes.
+[*] Paint tee boxes, fairways, rough, putting greens, bunkers and water hazards. Every shot is played from where the ball really lies: fairways roll out, rough eats distance, bunkers are hard to escape, water costs a penalty stroke and a drop, and greens make putts easier.
+[*] Golf still works on plain ground if you don't want to paint anything.
+[/list]
+
+[b]Its own Golf tab[/b]
+[list]
+[*] Everything lives in one Golf tab in the architect menu: tees, holes, carts, terrain, trees, hedges, markers, a windsock, a scoreboard and a bag rack.
+[/list]
+
+[b]Trees and hedges that matter[/b]
+[list]
+[*] Golf trees and hedges use the game's own plants. A colonist with Plants skill 3 or more plants an established one, so it's landscaping, not a long wait.
+[*] Trees and hedges knock down low shots, and golfers aim around them.
+[/list]
+
+[b]Doglegs[/b]
+[list]
+[*] Bend a hole with up to 2 dogleg corners. Golfers play to the corner first, then the green.
+[/list]
+
+[b]Clubhouse[/b]
+[list]
+[*] A golf scoreboard or golf bag rack turns an enclosed room into a clubhouse. Trophies make it nicer, and golfers who played recently relax there for a mood boost that grows with the room.
+[*] Bag racks store club sets and can be rotated.
+[/list]
+
+[b]Golfers who grow[/b]
+[list]
+[*] Every colonist has a golf level from 0 to 20 that grows with each hole played. Manipulation drives distance and putting, and Sight drives aim. Level is tracked by the mod, not as a new vanilla skill.
+[*] Craft golf club sets. Better quality hits farther, straighter and putts better. Colonists without a set play with improvised clubs.
+[*] Golf carts speed up a round: golfers ride between holes on a course round.
+[*] The rare Golf Enthusiast trait.
+[*] The colony's best golfer is the Colony Champion, shown on a leaderboard ranked by current form.
+[*] Mood boosts for good holes and full rounds, a hole-in-one letter, and hole and course records.
+[*] Golf personalities: colonists cheer a hole in one they see, sulk after a bad round, grumble when someone takes the champion title, trash talk and banter on the course, and the top two golfers become rivals.
+[/list]
+
+[b]Weather you have to play through[/b]
+[list]
+[*] Wind pushes the ball while it is in the air. Long drives drift, putts don't, and golfers aim off to cancel part of it. A windsock and wind arrows show you.
+[*] Rain slows greens and shortens roll. Fog shortens and scatters shots. Deep snow stops a ball short. Thunderstorms and extreme cold or heat keep golfers indoors.
+[/list]
+
+[b]Tournaments and seasonal majors[/b]
+[list]
+[*] Hold a tournament from a course tee or the leaderboard, or let the colony organize one now and then. Colonists play a full round in pairs with a live scoreboard. The winner gets an engraved trophy and a big mood boost.
+[*] Tournaments pause for raids, nightfall and bad weather, and pick up afterward. They are postponed, never cancelled.
+[*] One major per season: the Spring Open, Summer Championship, Autumn Classic and Winter Invitational, each with its own gold trophy.
+[*] A Tournament History window shows every past tournament with a color-coded hole-by-hole scorecard.
+[/list]
+
+[b]Visiting golfers[/b]
+[list]
+[*] Now and then 1 to 3 golfers from a friendly or neutral faction walk in to play your course. They borrow clubs from a bag rack and play with the same shots, wind and weather as your colonists. Their scores go on the scorecard, marked as visitors.
+[*] When they leave they pay a silver green fee and your goodwill with their faction goes up, with tips for a great round, a hole in one or a beautiful course.
+[*] A better course (more holes, a clubhouse, trees and hedges, real greens, tidy and in good repair) brings them more often. You can check the course rating from the scoreboard.
+[*] Keep them safe, fed and rested, and keep the course clean, or they leave unhappy.
+[/list]
+
+[b]Challenges[/b]
+[list]
+[*] Send your best golfer to challenge a visitor to a match. A win gives a mood boost; a loss stings.
+[/list]
+
+[b]Settings[/b]
+[list]
+[*] Options > Mod settings > Colony Golf lets you turn visitors off, change how often they come, and scale green fees (including 0x).
+[*] Sound effects are original and CC0.
+[/list]
+
+[hr][/hr]
+
+[h2]Compatibility[/h2]
+[list]
+[*] RimWorld 1.6 and 1.7 (separate builds are included and load automatically).
+[*] No Harmony and no DLC required. Everything uses the base game's systems.
+[*] Safe to add to an existing save. Golf levels and records are stored by the mod, not as vanilla skills.
+[*] Saves from earlier test versions of this mod are meant to load fine: every new saved value has a default. The v0.8 to v0.9 upgrade is the one that was checked most closely.
+[*] Removing the mod from a save that has been using it is not tested. Please keep a backup first.
+[*] Other mods that change pawn behavior or visitor groups may interact in ways I haven't tested.
+[/list]
+
+[h2]Known limitations[/h2]
+[list]
+[*] A course has up to 9 numbered holes.
+[*] Visiting golfers walk the course; they don't use carts.
+[*] The game's weather affects play, but there is no night golf or lighting yet.
+[*] English only for now.
+[*] The mod has had limited real-world testing and has not been tested with large mod lists. Please report anything strange.
+[*] If a visit ends in a way you didn't expect, tell me what the visitors were doing at the time.
+[/list]
+
+[h2]Changelog summary[/h2]
+[list]
+[*] [b]1.0.1[/b]: fixed a red error when a colonist finished building a golf bag rack (the frame was missing storage settings).
+[*] [b]1.0[/b]: first Workshop release. Workshop preview, description and version number. No gameplay changes from 0.9.2.
+[*] [b]0.9.2[/b]: redrew the golf bag rack so all 4 rotations look right.
+[*] [b]0.9.1[/b]: polish pass: clearer text, a smoother Challenge button, steadier tournament history, a fix for the minimum green fee, and visitors only on home maps.
+[*] [b]0.9[/b]: visiting golfers, borrowed clubs, green fees, goodwill, challenge matches, course rating and mod settings.
+[*] [b]0.8[/b]: wind, rain, fog, snow and storms, windsock, seasonal majors.
+[*] [b]0.7[/b]: doglegs, trees and hedges, clubhouse, per-hole scorecard.
+[*] [b]0.6 and earlier[/b]: golf carts, club sets, terrain painting, tournaments, trophies, leaderboard, golf personalities.
+[/list]
+
+[h2]Feedback[/h2]
+Found a bug or have an idea? Leave a comment on this page. If you can, include your RimWorld version (1.6 or 1.7) and the red error text from the log.
+
+[i]Made by Krab Shack Games. All art and sound effects were made for this mod. Nothing is copied from the base game.[/i]

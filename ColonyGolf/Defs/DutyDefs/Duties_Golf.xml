@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v0.9: what visiting golfers do while on the course. Urgent needs first, then golf, then wander near the first tee. -->
+  <DutyDef>
+    <defName>ColonyGolf_VisitGolf</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>SatisfyVeryUrgentNeeds</treeDef>
+        </li>
+        <li Class="ColonyGolf.JobGiver_VisitorGolf" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>7</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+</Defs>

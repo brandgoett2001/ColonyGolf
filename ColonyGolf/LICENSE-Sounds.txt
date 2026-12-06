@@ -1,0 +1,12 @@
+Colony Golf sound effects
+=========================
+
+Drive.wav, Putt.wav, CupDrop.wav, Splash.wav, SandThud.wav and CartStart.wav were made for
+Colony Golf by Krab Shack Games. They are synthesized from scratch with a
+short script (art/make_sounds.py in the source) and use no recordings or
+samples from anyone else.
+
+They are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You can copy, modify and use them for anything, without asking.

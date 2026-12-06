@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <DesignationCategoryDef>
+    <defName>ColonyGolf_Golf</defName>
+    <label>Golf</label>
+    <description>Build and paint a golf course, plant trees and hedges, and furnish the clubhouse.</description>
+    <order>650</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+      <li>ColonyGolf.Designator_PlantGolfTree</li>
+      <li>ColonyGolf.Designator_PlantGolfHedge</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+</Defs>

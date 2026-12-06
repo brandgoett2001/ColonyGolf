@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Shared settings for both golf buildings: flat, walkable, 1x1, Golf tab. -->
+  <ThingDef Name="ColonyGolf_GolfBuildingBase" ParentName="BuildingBase" Abstract="True">
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="ColonyGolf_GolfBuildingBase">
+    <defName>ColonyGolf_GolfTee</defName>
+    <label>golf tee</label>
+    <description>A tee box where colonists start a hole of golf. It links to the nearest golf hole at least 4 cells away, or you can pick one with "Link to hole". Par is set by distance: up to 14 cells is par 3, up to 28 is par 4, and anything farther is par 5.\n\nGive tees hole numbers with "Course hole" to build a course of up to 9 holes; colonists then play it in order as a full round. Tees without a number are practice holes. Colonists play during recreation time. Rotate the tee markers while placing (Q and E) or later with \"Rotate markers\".\n\nFor a real course, paint golf terrain from Architect > Golf: tee box, fairway, rough, putting green, bunker sand and water hazard. Every surface changes how the ball flies, rolls and putts. Golf works on plain ground too.</description>
+    <thingClass>ColonyGolf.Building_GolfTee</thingClass>
+    <rotatable>true</rotatable>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/GolfTee</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+    </costList>
+    <uiOrder>2100</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="ColonyGolf_GolfBuildingBase">
+    <defName>ColonyGolf_GolfHole</defName>
+    <label>golf hole</label>
+    <description>A cup with a flag on a small patch of green. Build a golf tee a few cells away and colonists will try to sink their ball here in as few strokes as possible. Use "Flag style" to change the flag color or take it out.\n\nPaint a putting green around the hole and colonists will sink more putts.</description>
+    <thingClass>ColonyGolf.Building_GolfHole</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/GolfHole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <Cloth>5</Cloth>
+    </costList>
+    <uiOrder>2101</uiOrder>
+  </ThingDef>
+
+  <!-- Tournament trophy. Not buildable: the tournament winner gets one, packed up, ready to install. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_Trophy</defName>
+    <label>golf trophy</label>
+    <description>A gleaming golf trophy on a polished wooden base, awarded to the winner of a colony golf tournament. The engraved plate records the champion, the score and the date. Install it somewhere it will be seen: it makes a room noticeably nicer.</description>
+    <thingClass>ColonyGolf.Building_GolfTrophy</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/GolfTrophy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Mass>3</Mass>
+      <Beauty>30</Beauty>
+      <MarketValue>500</MarketValue>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>true</isEdifice>
+    </building>
+  </ThingDef>
+
+  <!-- Golf cart: golfers starting a course round nearby ride it between holes. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_GolfCart</defName>
+    <label>golf cart</label>
+    <description>A little electric golf cart. Park it near your course (within 40 cells of any numbered course tee): a colonist starting a round of 2 or more holes walks to a free cart, hops in and rides it between holes, moving 60% faster until the round is over. If the nearest cart is taken, they try the next one, and a golfer who started on foot will pick up a cart that frees up near a later tee. The cart comes back to its spot afterward.
+
+One golfer per cart, so build a few for busy courses and tournaments. It runs on a long-life battery and needs no power.</description>
+    <thingClass>ColonyGolf.Building_GolfCart</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/GolfCart</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <tickerType>Rare</tickerType>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <uiOrder>2102</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Mass>80</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+  </ThingDef>
+
+
+  <!-- v0.8: the seasonal major's trophy. Not buildable: the winner of a major gets one, packed up, ready to install. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_MajorTrophy</defName>
+    <label>major trophy</label>
+    <description>A tall gold cup on a dark base, with a ribbon in the colors of the season, awarded to the winner of a seasonal major: the Spring Open, Summer Championship, Autumn Classic or Winter Invitational. The plate records the champion, the score and the date. A true showpiece: it makes a room much nicer than an ordinary golf trophy.</description>
+    <thingClass>ColonyGolf.Building_GolfTrophy</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/MajorTrophy_Summer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Mass>4</Mass>
+      <Beauty>55</Beauty>
+      <MarketValue>1200</MarketValue>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>true</isEdifice>
+    </building>
+  </ThingDef>
+
+</Defs>

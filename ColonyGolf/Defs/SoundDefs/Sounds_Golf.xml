@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Bundled sounds, made for this mod and released as CC0. See LICENSE-Sounds.txt in the mod folder. -->
+
+  <!-- A club striking a golf ball on a full swing. -->
+  <SoundDef>
+    <defName>ColonyGolf_Drive</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/Drive</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~36</volumeRange>
+        <pitchRange>0.93~1.07</pitchRange>
+        <distRange>12~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- A soft putter tap. -->
+  <SoundDef>
+    <defName>ColonyGolf_Putt</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/Putt</clipPath>
+          </li>
+        </grains>
+        <volumeRange>26~32</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>8~35</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- The ball rattling into the cup. -->
+  <SoundDef>
+    <defName>ColonyGolf_CupDrop</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/CupDrop</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~46</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <distRange>12~50</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- A ball plopping into a water hazard. -->
+  <SoundDef>
+    <defName>ColonyGolf_Splash</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/Splash</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~40</volumeRange>
+        <pitchRange>0.9~1.1</pitchRange>
+        <distRange>12~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- A ball thudding into a bunker. -->
+  <SoundDef>
+    <defName>ColonyGolf_SandThud</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/SandThud</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~36</volumeRange>
+        <pitchRange>0.9~1.1</pitchRange>
+        <distRange>10~40</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- An electric golf cart pulling away. -->
+  <SoundDef>
+    <defName>ColonyGolf_CartStart</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/CartStart</clipPath>
+          </li>
+        </grains>
+        <volumeRange>22~26</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <distRange>10~40</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- v0.7: a ball clipping a tree or hedge: a wooden knock and rustling leaves. -->
+  <SoundDef>
+    <defName>ColonyGolf_TreeHit</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>ColonyGolf/TreeHit</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>10~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

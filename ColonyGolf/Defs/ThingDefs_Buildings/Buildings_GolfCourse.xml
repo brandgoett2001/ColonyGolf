@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v0.7 course pieces: shape holes and build a clubhouse. -->
+
+  <!-- Dogleg corner flag. Not built from the Architect menu: placed with a tee's "Add dogleg corner" button. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_DoglegMarker</defName>
+    <label>dogleg corner</label>
+    <description>A small aiming flag that bends a golf hole around a corner. Golfers lay up toward it, then play on to the next corner or the green. Placed and removed from the tee it belongs to; par uses the full path length.</description>
+    <thingClass>ColonyGolf.Building_GolfDoglegMarker</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/DoglegMarker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <useHitPoints>false</useHitPoints>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <tradeability>None</tradeability>
+    <statBases>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+    </building>
+  </ThingDef>
+
+  <!-- Hedge planter: a boxwood hedge that knocks down low balls. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_Hedge</defName>
+    <label>golf hedge (old)</label>
+    <description>A leftover hedge from Colony Golf v0.7. New hedges are planted from the Golf tab and are real vanilla bushes, so they match the map's foliage, go leafless in winter and take snow. This old planter still knocks down low shots. It is no longer buildable.</description>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/Hedge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>400</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+    </costList>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- Yardage marker: shows the distance to the nearest cup. -->
+  <ThingDef ParentName="ColonyGolf_GolfBuildingBase">
+    <defName>ColonyGolf_YardageMarker</defName>
+    <label>yardage marker</label>
+    <description>A painted wooden yardage disc set into the ground. Shows how many cells it is to the nearest cup (the number appears when zoomed in). Golfers and balls pass right over it.</description>
+    <thingClass>ColonyGolf.Building_GolfYardageMarker</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/YardageMarker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>6</WoodLog>
+    </costList>
+    <uiOrder>2320</uiOrder>
+  </ThingDef>
+
+  <!-- Ball washer: tee-box decoration. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_BallWasher</defName>
+    <label>ball washer</label>
+    <description>A classic crank-handle golf ball washer on a post, with a towel hook. Every proper tee box has one. Purely decorative, but it makes the course look cared for.</description>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/BallWasher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <uiOrder>2330</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+    </costList>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- Clubhouse scoreboard: makes a room a clubhouse; colonists read it for recreation. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_Scoreboard</defName>
+    <label>golf scoreboard</label>
+    <description>A big green clubhouse scoreboard with the Colony Champion and the latest tournament results chalked up. Colonists read it for golf recreation. Opens the leaderboard and past tournaments, shows the course rating that draws visiting golfers, and lets you challenge a visitor to a match.\n\nA room with a golf scoreboard or golf bag rack becomes a clubhouse; golf trophies make it even better. Golfers who played in the last day get a mood boost while relaxing there; the nicer the room, the bigger the boost.</description>
+    <thingClass>ColonyGolf.Building_GolfScoreboard</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/Scoreboard</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <uiOrder>2400</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>4</Beauty>
+      <JoyGainFactor>1</JoyGainFactor>
+    </statBases>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Steel>20</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <building>
+      <joyKind>ColonyGolf_Golf</joyKind>
+      <watchBuildingStandDistanceRange>1~3</watchBuildingStandDistanceRange>
+      <watchBuildingStandRectWidth>3</watchBuildingStandRectWidth>
+      <watchBuildingInSameRoom>true</watchBuildingInSameRoom>
+    </building>
+  </ThingDef>
+
+  <!-- Golf bag rack: stores golf clubs and makes a room a clubhouse. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_GolfBagRack</defName>
+    <label>golf bag rack</label>
+    <description>A wooden rack with slots for three golf bags. Stores golf clubs (up to 3 sets) and marks a room as the clubhouse. Visiting golfers borrow a set from it and return it after their round. Rotate it while placing (Q and E).</description>
+    <thingClass>ColonyGolf.Building_GolfBagRack</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/GolfBagRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <uiOrder>2410</uiOrder>
+    <surfaceType>Item</surfaceType>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>40</WoodLog>
+    </costList>
+    <building>
+      <!-- Blueprint_Storage gives the construction frame its own StorageSettings
+           so Frame.CompleteConstruction can CopyFrom them when the rack is finished.
+           Without this the frame's settings stay null and 1.7 throws. -->
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <storageGroupTag>ColonyGolf_GolfBagRack</storageGroupTag>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>ColonyGolf_GolfClubs</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>ColonyGolf_GolfClubs</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+
+  <!-- v0.8 windsock: reads the course wind at a glance. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ColonyGolf_Windsock</defName>
+    <label>windsock</label>
+    <description>A striped orange-and-white windsock on a pole. It streams toward wherever the wind is blowing and fills out as the wind picks up, so golfers (and you) can read the course's wind at a glance. Select it for the wind speed and direction.\n\nWind pushes a ball for as long as it's in the air, so long shots drift the most and putts not at all. Better golfers aim off to cancel more of it.</description>
+    <thingClass>ColonyGolf.Building_GolfWindsock</thingClass>
+    <graphicData>
+      <texPath>Things/Building/ColonyGolf/Windsock_1</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <designationCategory>ColonyGolf_Golf</designationCategory>
+    <uiOrder>2340</uiOrder>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Mass>4</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>8</WoodLog>
+      <Steel>6</Steel>
+    </costList>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+</Defs>

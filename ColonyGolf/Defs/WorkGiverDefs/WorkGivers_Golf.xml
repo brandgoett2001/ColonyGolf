@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <WorkGiverDef>
+    <defName>ColonyGolf_WorkPlantFoliage</defName>
+    <label>plant golf trees and hedges</label>
+    <giverClass>ColonyGolf.WorkGiver_PlantGolfFoliage</giverClass>
+    <workType>Growing</workType>
+    <priorityInType>70</priorityInType>
+    <verb>plant</verb>
+    <gerund>planting</gerund>
+    <scanCells>true</scanCells>
+    <directOrderable>true</directOrderable>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

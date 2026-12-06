@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A golf club set, worn in its own "golf bag" layer. Quality changes golf shots (see Apparel_GolfClubs). -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>ColonyGolf_GolfClubs</defName>
+    <label>golf club set</label>
+    <description>A bag of golf clubs: a driver, a few irons, a wedge and a putter. A colonist wearing a set plays noticeably better golf than one swinging improvised clubs, and better-made sets hit farther and straighter and putt better.\n\nThe set has its own slot, so it doesn't replace any other apparel. Colonists without a set can still golf with improvised clubs, at a small penalty.\n\nMasterwork and legendary sets are a joy to swing.</description>
+    <thingClass>ColonyGolf.Apparel_GolfClubs</thingClass>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Item/ColonyGolf/GolfClubs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>3</Mass>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>ColonyGolf_GolfBag</li>
+      </layers>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <scoreOffset>0.3</scoreOffset>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+      <displayPriority>2100</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

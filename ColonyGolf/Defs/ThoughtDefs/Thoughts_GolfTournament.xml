@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Tournaments ===================== -->
+
+  <ThoughtDef>
+    <defName>ColonyGolf_WonTournament</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won the golf tournament</label>
+        <description>I won the colony golf tournament! There's a trophy with my name on it. Let them try to take it from me.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_PlayedTournament</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>played in the golf tournament</label>
+        <description>I didn't win, but playing in the tournament with everyone watching was a blast.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_WatchedTournament</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched the golf tournament</label>
+        <description>I caught some of the golf tournament. Good fun, and nobody got shot.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===================== Personality ===================== -->
+
+  <ThoughtDef>
+    <defName>ColonyGolf_SawHoleInOne</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw a hole in one</label>
+        <description>I saw it with my own eyes: one swing, right into the cup!</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_AceRespect</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>saw their hole in one</label>
+        <baseOpinionOffset>6</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Stage chosen in code: 0 bad round, 1 bad round (sore loser), 2 came last, 3 came last (sore loser).
+       Sore losers are Abrasive or Volatile colonists. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_BadRound</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>rough golf round</label>
+        <description>That round was a disaster. Every ball found the rough, the sand or the water.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>sore loser</label>
+        <description>Stupid clubs. Stupid course. Stupid wind. Who even invented this game?</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>came last in the tournament</label>
+        <description>Dead last in the golf tournament, in front of everybody. Next time.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>came last (sore loser)</label>
+        <description>Last place? The course was rigged. I want a recount.</description>
+        <baseMoodEffect>-7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_LostFirstPlace</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lost golf champion title</label>
+        <description>Somebody else is the colony golf champion now. I'll win it back.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>lost golf champion title (furious)</label>
+        <description>They took MY title. This isn't over. Not even close.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_Dethroned</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>took my golf title</label>
+        <baseOpinionOffset>-4</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- The top two golfers are rivals. Stage 1 if the colonist is a sore loser (Abrasive or Volatile). -->
+  <ThoughtDef>
+    <defName>ColonyGolf_GolfRival</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>ColonyGolf.ThoughtWorker_GolfRival</workerClass>
+    <stages>
+      <li>
+        <label>golf rival</label>
+        <baseOpinionOffset>-2</baseOpinionOffset>
+      </li>
+      <li>
+        <label>bitter golf rival</label>
+        <baseOpinionOffset>-10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Social memories from golf conversations (InteractionDefs). -->
+  <ThoughtDef>
+    <defName>ColonyGolf_GolfBanterMemory</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>golf banter</label>
+        <baseOpinionOffset>2</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_TrashTalkedMemory</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>golf trash talk</label>
+        <baseOpinionOffset>-2</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- v0.6: playing with a masterwork (stage 0) or legendary (stage 1) golf club set. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_FineClubs</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>golfed with masterwork clubs</label>
+        <description>These clubs are a work of art. Every swing feels perfect, even the bad ones.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>golfed with legendary clubs</label>
+        <description>Legendary clubs. I'm pretty sure this driver could hit a ball to the next settlement.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+
+  <ThoughtDef>
+    <defName>ColonyGolf_WonMajor</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>12</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>won a golf major</label>
+        <description>I won a major! A gold trophy with my name on it, in front of the whole colony. This is the best day of my golfing life.</description>
+        <baseMoodEffect>20</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===================== v0.9: visitor matches ===================== -->
+
+  <ThoughtDef>
+    <defName>ColonyGolf_WonVisitorMatch</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>beat a visiting golfer</label>
+        <description>A golfer came all this way to play our course, and I beat them on it. Home course advantage, or just talent? Both.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_LostVisitorMatch</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lost to a visiting golfer</label>
+        <description>I lost a match on my own course to some visitor. The greens were bumpy. The wind was wrong. I want a rematch.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

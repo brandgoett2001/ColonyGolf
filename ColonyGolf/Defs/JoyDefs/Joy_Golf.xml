@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Golf is its own kind of recreation, so it adds variety to colonists' joy. -->
+  <JoyKindDef>
+    <defName>ColonyGolf_Golf</defName>
+    <label>golf</label>
+  </JoyKindDef>
+
+  <!-- Lets colonists choose golf during recreation time. -->
+  <JoyGiverDef>
+    <defName>ColonyGolf_PlayGolf</defName>
+    <giverClass>ColonyGolf.JoyGiver_PlayGolf</giverClass>
+    <baseChance>3</baseChance>
+    <thingDefs>
+      <li>ColonyGolf_GolfTee</li>
+    </thingDefs>
+    <jobDef>ColonyGolf_PlayGolf</jobDef>
+    <joyKind>ColonyGolf_Golf</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <!-- v0.7: reading the clubhouse scoreboard. -->
+  <JoyGiverDef>
+    <defName>ColonyGolf_ReadScoreboard</defName>
+    <giverClass>JoyGiver_WatchBuilding</giverClass>
+    <baseChance>1.5</baseChance>
+    <thingDefs>
+      <li>ColonyGolf_Scoreboard</li>
+    </thingDefs>
+    <jobDef>ColonyGolf_ReadScoreboard</jobDef>
+    <joyKind>ColonyGolf_Golf</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+</Defs>

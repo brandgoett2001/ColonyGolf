@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Mood after finishing a hole. The code picks the stage: 0 under par, 1 par, 2 over par. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_PlayedGolf</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>golf: under par</label>
+        <description>I played that hole under par. What a feeling!</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>golf: made par</label>
+        <description>I made par. A solid, relaxing round.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>golf: over par</label>
+        <description>I didn't play that hole very well, but it was still nice to get out and swing a club.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ColonyGolf_HoleInOne</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>hit a hole in one</label>
+        <description>One swing, straight into the cup. I'll be telling this story for the rest of my life.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Mood after finishing every hole of the course. Stage 0 under par, 1 even, 2 over par. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_FinishedRound</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>golf round under par</label>
+        <description>I finished a full round under par. I'm basically a pro now.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+      <li>
+        <label>golf round at even par</label>
+        <description>A full round at even par. Steady, satisfying golf.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>finished a golf round</label>
+        <description>I played the whole course. My score wasn't great, but it was a good way to spend the afternoon.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Whoever tops the leaderboard (among colonists who golf) feels great about it. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_ColonyChampion</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>ColonyGolf.ThoughtWorker_GolfChampion</workerClass>
+    <stages>
+      <li>
+        <label>colony golf champion</label>
+        <description>I'm the best golfer in the colony. Everyone wants to know my secret.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- v0.7: golfers who played in the last day relax in the clubhouse. Stage by room impressiveness. -->
+  <ThoughtDef>
+    <defName>ColonyGolf_RelaxedAtClubhouse</defName>
+    <workerClass>ColonyGolf.ThoughtWorker_GolfClubhouse</workerClass>
+    <stages>
+      <li>
+        <label>relaxing at the clubhouse</label>
+        <description>Kicking back at the clubhouse after a round of golf.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>relaxing at a fine clubhouse</label>
+        <description>Unwinding in a fine clubhouse after golf, telling stories about every shot.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>relaxing at a grand clubhouse</label>
+        <description>A round of golf and then this magnificent clubhouse. Life is good.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

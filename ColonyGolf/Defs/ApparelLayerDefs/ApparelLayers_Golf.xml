@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Golf club sets get their own layer, so wearing one never blocks a belt, pack or anything else. -->
+  <ApparelLayerDef>
+    <defName>ColonyGolf_GolfBag</defName>
+    <label>golf bag</label>
+    <drawOrder>250</drawOrder>
+  </ApparelLayerDef>
+
+</Defs>

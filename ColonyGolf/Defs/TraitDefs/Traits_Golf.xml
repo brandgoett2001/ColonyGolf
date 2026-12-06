@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A rare passion for golf: learns faster, enjoys it more, plays it more often. -->
+  <TraitDef>
+    <defName>ColonyGolf_GolfEnthusiast</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>golf enthusiast</label>
+        <description>{PAWN_nameDef} lives for golf: picks it for recreation about twice as often as others, gets 40% more recreation out of each round, and earns golf experience 50% faster.</description>
+        <degree>0</degree>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

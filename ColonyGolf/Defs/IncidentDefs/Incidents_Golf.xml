@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    v0.9: visiting golfers. The storyteller never picks this one by itself (base chance 0):
+    Colony Golf schedules visits from your course rating and the mod settings, then fires
+    this incident. Dev mode can also fire it from the incident list.
+  -->
+  <IncidentDef>
+    <defName>ColonyGolf_VisitingGolfers</defName>
+    <label>visiting golfers</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>ColonyGolf.IncidentWorker_VisitingGolfers</workerClass>
+    <baseChance>0</baseChance>
+    <minRefireDays>4</minRefireDays>
+  </IncidentDef>
+
+</Defs>

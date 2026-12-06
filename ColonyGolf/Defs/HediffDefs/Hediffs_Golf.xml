@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Added while a golfer rides a golf cart during a course round; removed when the round ends. -->
+  <HediffDef>
+    <defName>ColonyGolf_RidingCart</defName>
+    <label>riding a golf cart</label>
+    <description>Zipping between holes on a golf cart. Moves much faster until the round is over.</description>
+    <hediffClass>ColonyGolf.Hediff_RidingGolfCart</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.6</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

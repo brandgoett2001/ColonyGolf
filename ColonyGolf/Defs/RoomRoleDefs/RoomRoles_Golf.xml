@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A room with a golf scoreboard or golf bag rack (trophies add to it). -->
+  <RoomRoleDef>
+    <defName>ColonyGolf_Clubhouse</defName>
+    <label>clubhouse</label>
+    <workerClass>ColonyGolf.RoomRoleWorker_GolfClubhouse</workerClass>
+    <relatedStats>
+      <li>Impressiveness</li>
+      <li>Wealth</li>
+      <li>Space</li>
+      <li>Beauty</li>
+      <li>Cleanliness</li>
+    </relatedStats>
+  </RoomRoleDef>
+
+</Defs>

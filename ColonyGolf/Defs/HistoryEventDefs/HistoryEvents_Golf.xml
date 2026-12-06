@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v0.9: shown as the reason in faction goodwill history after a golf visit. -->
+  <HistoryEventDef>
+    <defName>ColonyGolf_GolfVisitGoodwill</defName>
+    <label>golf visit</label>
+  </HistoryEventDef>
+
+</Defs>
