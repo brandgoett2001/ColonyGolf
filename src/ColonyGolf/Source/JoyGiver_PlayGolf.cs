@@ -19,6 +19,10 @@ namespace ColonyGolf
         /// <summary>Golf Enthusiasts pick golf about twice as often.</summary>
         public override float GetChance(Pawn pawn)
         {
+            // v1.1: guests of Hospitality / Hotels and Recreation come through here too (their recreation pickers
+            // try every JoyGiverDef). Colonists never touch that branch.
+            if (pawn == null) return 0f;
+            if (pawn.Faction != Faction.OfPlayer) return GolfGuestComponent.ChanceFor(pawn, base.GetChance(pawn));
             if (!GolfUtility.MayPlayGolf(pawn)) return 0f;
             // Thunderstorms and extreme cold or heat keep golfers indoors.
             if (GolfWeather.BlockReason(pawn, alreadyPlaying: false) != null) return 0f;
@@ -28,6 +32,8 @@ namespace ColonyGolf
 
         public override Job TryGiveJob(Pawn pawn)
         {
+            if (pawn == null) return null;
+            if (pawn.Faction != Faction.OfPlayer) return GolfGuestComponent.TryGiveJob(pawn);
             if (!GolfUtility.MayPlayGolf(pawn)) return null;
             Map map = pawn.Map;
             if (map == null) return null;

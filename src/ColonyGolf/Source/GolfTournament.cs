@@ -733,6 +733,19 @@ namespace ColonyGolf
             results.Insert(0, rec);
         }
 
+        /// <summary>v1.1: a stay's guest scorecard. Kept with the visits, but only the newest few so busy hotels don't flood the list.</summary>
+        public void AddGuestRecord(TournamentRecord rec, int keep)
+        {
+            if (rec == null) return;
+            AddVisitRecord(rec);
+            int seen = 0;
+            for (int i = 0; i < results.Count; i++)
+            {
+                if (results[i] == null || !results[i].IsGuests) continue;
+                if (++seen > keep) { results.RemoveAt(i); i--; }
+            }
+        }
+
         /// <summary>The newest real tournament (not a visit), or null.</summary>
         public TournamentRecord LastTournament => results?.FirstOrDefault(r => r != null && !r.isVisit);
 

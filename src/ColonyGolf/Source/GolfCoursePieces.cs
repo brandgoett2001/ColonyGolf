@@ -149,6 +149,8 @@ namespace ColonyGolf
             string vs = visitors?.StatusText();
             if (vs != null) sb.AppendLine(vs);
             else if (visitors != null) sb.AppendLine($"Course rating: {visitors.Quality.Percent}% ({visitors.Quality.Rating})");
+            string gs = GolfGuestComponent.For(Map)?.StatusText();
+            if (gs != null) sb.AppendLine(gs);
             return sb.ToString().TrimEnd();
         }
 

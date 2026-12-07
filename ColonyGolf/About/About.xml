@@ -3,7 +3,7 @@
   <name>Colony Golf</name>
   <author>Krab Shack Games</author>
   <packageId>krabshack.golf</packageId>
-  <modVersion>1.0.1</modVersion>
+  <modVersion>1.1</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -32,10 +32,11 @@ Features:
 - Seasonal majors: the Spring Open, Summer Championship, Autumn Classic and Winter Invitational, one per season, each with its own gold trophy and a MAJOR tag in Tournament History.
 - Visiting golfers: now and then 1 to 3 golfers from a friendly or neutral faction walk in to play your course. They borrow clubs from a golf bag rack, play a full round with the same shots, wind and weather as your colonists, and their scores go on the scorecard marked as visitors. When they leave they pay a silver green fee and you gain goodwill, with tips for a great round, a hole in one or a beautiful course. Better courses (more holes, a clubhouse, trees and hedges, real greens, tidy and in good repair) bring them more often. Keep them safe, fed and rested and keep the course clean, or they leave unhappy. Send your best golfer to challenge one to a match for bragging rights. Visitors can be turned off, and their frequency and green fees tuned, in the mod settings.
 - Golf personalities: colonists cheer a hole in one they see, sulk after a bad round (Abrasive and Volatile colonists take it worse), grumble when someone takes their champion title, banter and trash talk on the course (with hundreds of line combinations), and the top two golfers become rivals.
+- Guests from other mods (optional): if you also use Hospitality or Hotels and Recreation, their guests can pick golf when they want recreation, play practice holes or the course while they stay (inside their guest or hotel area), pay a small green fee, and show up on the scoreboard and in Tournament History with a GUESTS tag. Turn it off in the mod settings. Neither mod is required, there are no Harmony patches and no load order to set.
 
 Golf level is tracked by the mod itself (not as a new vanilla skill), so it is safe with other mods and safe to add to an existing save.
 
 Sound effects are original and CC0 (see LICENSE-Sounds.txt).
 
-Version 1.0. Works with RimWorld 1.6 and 1.7, and no other mods or DLC are needed. Safe to add to a save that is already running. Options > Mod settings > Colony Golf has the visiting golfers settings. Bug reports and ideas are welcome on the Workshop page.</description>
+Version 1.1. Works with RimWorld 1.6 and 1.7, and no other mods or DLC are needed (Hospitality and Hotels and Recreation are optional). Safe to add to a save that is already running. Options > Mod settings > Colony Golf has the visiting golfers and guest settings. Bug reports and ideas are welcome on the Workshop page.</description>
 </ModMetaData>

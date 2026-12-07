@@ -10,6 +10,8 @@ namespace ColonyGolf
         public bool enableVisitors = true;
         public float visitorFrequency = 1f;   // 0.25 to 4: how often visiting golfers come
         public float greenFeeMultiplier = 1f; // 0 to 3: scales green fees and tips
+        public bool enableGuestGolf = true;   // v1.1: guests of Hospitality / Hotels and Recreation may play
+        public bool guestGreenFees = true;    // v1.1: and pay a small green fee per hole
 
         public const float MinFrequency = 0.25f;
         public const float MaxFrequency = 4f;
@@ -21,6 +23,8 @@ namespace ColonyGolf
             Scribe_Values.Look(ref enableVisitors, "enableVisitors", true);
             Scribe_Values.Look(ref visitorFrequency, "visitorFrequency", 1f);
             Scribe_Values.Look(ref greenFeeMultiplier, "greenFeeMultiplier", 1f);
+            Scribe_Values.Look(ref enableGuestGolf, "enableGuestGolf", true);
+            Scribe_Values.Look(ref guestGreenFees, "guestGreenFees", true);
             visitorFrequency = Mathf.Clamp(visitorFrequency, MinFrequency, MaxFrequency);
             greenFeeMultiplier = Mathf.Clamp(greenFeeMultiplier, 0f, MaxFee);
         }
@@ -40,11 +44,17 @@ namespace ColonyGolf
 
         public override string SettingsCategory() => "Colony Golf";
 
+        private static Vector2 scroll;
+        private static float viewHeight = 700f;
+
         public override void DoSettingsWindowContents(Rect inRect)
         {
             ColonyGolfSettings s = Settings;
+            float width = Mathf.Min(inRect.width, 600f);
+            var view = new Rect(0f, 0f, width - 18f, viewHeight);
+            Widgets.BeginScrollView(new Rect(inRect.x, inRect.y, width, inRect.height), ref scroll, view);
             var list = new Listing_Standard();
-            list.Begin(new Rect(inRect.x, inRect.y, Mathf.Min(inRect.width, 560f), inRect.height));
+            list.Begin(view);
 
             Text.Font = GameFont.Medium;
             list.Label("Visiting golfers");
@@ -61,7 +71,7 @@ namespace ColonyGolf
             s.visitorFrequency = Mathf.Round(s.visitorFrequency * 20f) / 20f;
 
             Rect feeRect = list.Label(s.greenFeeMultiplier <= 0.001f ? "Green fees: free (no silver, goodwill only)" : $"Green fee multiplier: {s.greenFeeMultiplier:0.00}x");
-            TooltipHandler.TipRegion(feeRect, "Scales the silver visiting golfers pay, tips included. Goodwill is unchanged. 0 lets them play for free.");
+            TooltipHandler.TipRegion(feeRect, "Scales the silver visiting golfers pay, tips included, and guests' green fees. Goodwill is unchanged. 0 lets them play for free.");
             s.greenFeeMultiplier = list.Slider(s.greenFeeMultiplier, 0f, ColonyGolfSettings.MaxFee);
             s.greenFeeMultiplier = Mathf.Round(s.greenFeeMultiplier * 20f) / 20f;
 
@@ -76,7 +86,37 @@ namespace ColonyGolf
                 s.visitorFrequency = 1f;
                 s.greenFeeMultiplier = 1f;
             }
+
+            list.Gap(18f);
+            Text.Font = GameFont.Medium;
+            list.Label("Guests from other mods");
+            Text.Font = GameFont.Small;
+            list.GapLine();
+
+            bool anyGuestMod = GolfGuestCompat.AnyActive;
+            GUI.color = anyGuestMod ? new Color(0.7f, 0.9f, 0.7f) : new Color(0.75f, 0.75f, 0.75f);
+            list.Label(GolfGuestCompat.StatusLine(GuestSource.Hospitality));
+            list.Label(GolfGuestCompat.StatusLine(GuestSource.Hotel));
+            GUI.color = Color.white;
+            list.Gap(6f);
+
+            list.CheckboxLabeled("Let guests play golf", ref s.enableGuestGolf,
+                "Guests from the Hospitality and Hotels and Recreation mods can pick golf when they want recreation. Hospitality guests stay inside their guest area, and Hotels and Recreation guests inside the hotel area. Does nothing when neither mod is installed.");
+            list.CheckboxLabeled("Guests pay a small green fee", ref s.guestGreenFees,
+                "A few silver per hole, scaled by your course and by the green fee multiplier above. Guests with no silver to spare still play for free.");
+            list.Gap(6f);
+            GUI.color = new Color(0.75f, 0.75f, 0.75f);
+            list.Label("Guests golf like any other recreation: only when they have time, are not hungry or tired, and the weather is fit. The course is off limits while a tournament is underway. Forbid a tee or hole to keep guests off it.");
+            GUI.color = Color.white;
+
+            if (list.ButtonText("Reset guest settings"))
+            {
+                s.enableGuestGolf = true;
+                s.guestGreenFees = true;
+            }
             list.End();
+            viewHeight = list.CurHeight + 12f;
+            Widgets.EndScrollView();
         }
     }
 }

@@ -201,6 +201,9 @@ namespace ColonyGolf
             return extra;
         }
 
+        /// <summary>v1.1: guests get the same hole mood as colonists (it feeds how happy they are with their stay).</summary>
+        public static void GiveGuestMoodThought(Pawn pawn, int par, int strokes) => GiveMoodThought(pawn, par, strokes);
+
         private static void GiveMoodThought(Pawn pawn, int par, int strokes)
         {
             var memories = pawn.needs?.mood?.thoughts?.memories;
@@ -329,6 +332,10 @@ namespace ColonyGolf
                     GolfVisitorComponent v = GolfVisitorComponent.For(map);
                     if (v == null || !v.VisitActive) { Messages.Message("No visitors are playing.", MessageTypeDefOf.RejectInput, historical: false); return; }
                     v.DevFinishVisit();
+                }),
+                new FloatMenuOption("Guests: who can golf right now (Hospitality / Hotels and Recreation)", () =>
+                {
+                    Find.WindowStack.Add(new Dialog_MessageBox(GolfGuestComponent.DevReport(map), title: "Guest golfers"));
                 }),
                 new FloatMenuOption("Visitors: reset the time between visits", () =>
                 {

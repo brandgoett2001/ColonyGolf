@@ -30,6 +30,8 @@ namespace ColonyGolf
         public int aces;
         public float healthAtArrival = 1f;
         public int needTicks;            // time spent very hungry or very tired
+        public int nextPlayTick;         // v1.1 guests: no new round before this tick
+        public int practiceHoles;        // v1.1 guests: practice holes played (not on the scorecard)
 
         public QualityCategory ClubQuality => (QualityCategory)clubQuality;
 
@@ -56,6 +58,14 @@ namespace ColonyGolf
             holePars[index] = par;
         }
 
+        /// <summary>v1.1 guests can replay holes during a stay; the scorecard keeps their best score for each.</summary>
+        public void SetHoleBest(int index, int strokes, int par)
+        {
+            if (index < 0) return;
+            if (index < holeStrokes.Count && holeStrokes[index] > 0 && holeStrokes[index] <= strokes) return;
+            SetHole(index, strokes, par);
+        }
+
         public string ClubsText => !hasClubs ? "no clubs yet" : ownClubs ? "their own clubs" : $"borrowed {ClubQuality.GetLabel()} clubs";
 
         public void ExposeData()
@@ -77,6 +87,8 @@ namespace ColonyGolf
             Scribe_Values.Look(ref aces, "aces", 0);
             Scribe_Values.Look(ref healthAtArrival, "healthAtArrival", 1f);
             Scribe_Values.Look(ref needTicks, "needTicks", 0);
+            Scribe_Values.Look(ref nextPlayTick, "nextPlayTick", 0);
+            Scribe_Values.Look(ref practiceHoles, "practiceHoles", 0);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (holeStrokes == null) holeStrokes = new List<int>();
@@ -210,13 +222,14 @@ namespace ColonyGolf
         public static GolfVisitor VisitorOf(Pawn p)
         {
             if (p == null || p.Faction == Faction.OfPlayer || p.MapHeld == null) return null;
-            return For(p.MapHeld)?.VisitorFor(p);
+            // v1.1: guests from Hospitality / Hotels and Recreation keep their card in the guest component.
+            return For(p.MapHeld)?.VisitorFor(p) ?? GolfGuestComponent.For(p.MapHeld)?.CardFor(p);
         }
 
         /// <summary>A visiting golfer who is still playing (not done, visit not over).</summary>
         public static bool IsPlayingVisitor(Pawn p)
         {
-            GolfVisitor v = VisitorOf(p);
+            GolfVisitor v = p == null || p.MapHeld == null ? null : For(p.MapHeld)?.VisitorFor(p);
             if (v == null || v.done) return false;
             GolfVisit vis = For(p.MapHeld)?.visit;
             return vis != null && !vis.finished;

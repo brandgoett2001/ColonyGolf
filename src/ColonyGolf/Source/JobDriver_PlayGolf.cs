@@ -99,6 +99,10 @@ namespace ColonyGolf
         private bool IsCourseRound => job.def == GolfDefOf.ColonyGolf_PlayCourse || IsTournament || IsMatch;
         /// <summary>v0.9: a visiting golfer's hole(s); the visitor component keeps the score.</summary>
         private bool IsVisitorRound => job.def == GolfDefOf.ColonyGolf_PlayVisitor;
+        /// <summary>v1.1: a guest of Hospitality / Hotels and Recreation. Scored on their own card by <see cref="GolfGuestComponent"/>;
+        /// it never counts as a colonist round (no records, levels, carts or colony stats).</summary>
+        private bool IsGuestRound => job.def == GolfDefOf.ColonyGolf_PlayGuest;
+        private GolfGuestComponent Guests => GolfGuestComponent.For(pawn.MapHeld);
         /// <summary>v0.9: a colonist's match against a visitor (a course round that also scores the match).</summary>
         private bool IsMatch => job.def == GolfDefOf.ColonyGolf_PlayMatch;
         private GolfVisitorComponent Visitors => GolfVisitorComponent.For(pawn.MapHeld);
@@ -143,6 +147,12 @@ namespace ColonyGolf
 
         public override string GetReport()
         {
+            if (IsGuestRound)
+            {
+                string gr = Tee != null && Tee.OnCourse ? $"golfing as a guest: hole {Tee.CourseNumber}" : "golfing as a guest";
+                if (holeInProgress && par > 0) gr += strokesTaken > 0 ? $" (par {par}, {strokesTaken} so far)" : $" (par {par})";
+                return gr + ".";
+            }
             if (IsVisitorRound)
             {
                 int pos = Visitors?.IndexOf(Tee) ?? -1;
@@ -178,7 +188,8 @@ namespace ColonyGolf
             this.FailOnDespawnedNullOrForbidden(HoleInd);
             // Stop if the tee gets relinked to a different hole mid-hole.
             this.FailOn(() => Tee.LinkedHole != Hole);
-            this.FailOn(() => IsVisitorRound ? !GolfVisitorComponent.IsPlayingVisitor(pawn) : !GolfUtility.MayPlayGolf(pawn));
+            this.FailOn(() => IsGuestRound ? !GolfGuestComponent.StillWelcome(pawn) || Tee.IsForbidden(Faction.OfPlayer) || Hole.IsForbidden(Faction.OfPlayer)
+                : IsVisitorRound ? !GolfVisitorComponent.IsPlayingVisitor(pawn) : !GolfUtility.MayPlayGolf(pawn));
             // A thunderstorm, or cold or heat this golfer isn't dressed for, sends them in.
             this.FailOn(WeatherStops);
             AddFinishAction(OnFinished);
@@ -188,6 +199,7 @@ namespace ColonyGolf
             setupRound.initAction = () =>
             {
                 job.ignoreJoyTimeAssignment = true;
+                if (IsGuestRound) Guests?.EnsureCard(pawn); // their golf level and clubs, before the first swing
                 if (IsTournament && courseHolesAtStart == 0)
                 {
                     courseHolesAtStart = Tournament?.CourseHoles ?? 0;
@@ -470,7 +482,12 @@ namespace ColonyGolf
 
             // Where the golfer walks next, and where the ball will be drawn.
             IntVec3 nextCell = shot.holed ? Hole.Position : shot.rest.ToIntVec3();
-            if (!GolfShot.GoodBallCell(nextCell, map, pawn, allowWater: false)) nextCell = shot.holed ? Hole.Position : pawn.Position;
+            if (!GolfShot.GoodBallCell(nextCell, map, pawn, allowWater: false)
+                || (IsGuestRound && !shot.holed && !GolfGuestCompat.CellAllowed(pawn, GolfGuestCompat.SourceOf(pawn), nextCell)))
+            {
+                // A ball that would leave the guests' area is dropped at the golfer's feet instead.
+                nextCell = shot.holed ? Hole.Position : pawn.Position;
+            }
             job.SetTarget(BallInd, nextCell);
 
             if (!shot.holed && !shot.water)
@@ -495,7 +512,12 @@ namespace ColonyGolf
                 holeDone = true;
                 holeInProgress = false;
                 // The score is final the moment the last stroke is hit.
-                if (IsVisitorRound)
+                if (IsGuestRound)
+                {
+                    // Guests keep their own scorecard too: no levels, records or colony stats.
+                    Guests?.RecordHole(pawn, Tee, par, score, moving);
+                }
+                else if (IsVisitorRound)
                 {
                     // Visitors keep their own scorecard: no levels, records or colony stats.
                     Visitors?.RecordVisitorHole(pawn, Tee, par, score, moving);
@@ -538,6 +560,12 @@ namespace ColonyGolf
             int finishedNumber = currentHoleNumber;
             strokesTaken = 0;
             holeDone = false;
+
+            if (IsGuestRound)
+            {
+                DecideNextGuestHole();
+                return;
+            }
 
             if (IsVisitorRound)
             {
@@ -631,6 +659,24 @@ namespace ColonyGolf
         /// (skipping unreachable ones). Stepping off is fine: the visitor's duty sends them
         /// back once they've eaten, rested or waited out the weather.
         /// </summary>
+        /// <summary>
+        /// Guest: practice holes are single holes; on the course they play on while the next hole stays open to them
+        /// (inside their guest or hotel area, not forbidden), then step off. Nothing is announced; it's their free time.
+        /// </summary>
+        private void DecideNextGuestHole()
+        {
+            roundOver = true;
+            Building_GolfTee finished = Tee;
+            Building_GolfTee next = GolfGuestComponent.NextTee(pawn, finished, holesPlayed, out string why);
+            if (next == null) return;
+            pawn.Map.reservationManager.Release(job.GetTarget(TeeInd), pawn, job);
+            if (!pawn.Reserve(next, job, MaxGolfersPerTee, 0, null, errorOnFailed: false)) return;
+            job.SetTarget(TeeInd, next);
+            job.SetTarget(HoleInd, next.LinkedHole);
+            roundOver = false;
+            continueRound = true;
+        }
+
         private void DecideNextVisitorHole()
         {
             roundOver = true;
@@ -765,7 +811,11 @@ namespace ColonyGolf
         private void OnFinished(JobCondition condition)
         {
             GolfBallRenderer.For(pawn.MapHeld)?.Remove(pawn);
-            if (IsVisitorRound)
+            if (IsGuestRound)
+            {
+                Guests?.Notify_JobEnded(pawn, holesPlayed);
+            }
+            else if (IsVisitorRound)
             {
                 Visitors?.Notify_VisitorJobEnded(pawn, roundComplete: roundOver);
             }

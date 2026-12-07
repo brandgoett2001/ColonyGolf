@@ -61,6 +61,18 @@
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 
+  <!-- v1.1: a guest of Hospitality or Hotels and Recreation playing a practice hole or the course.
+       Given by JoyGiver_PlayGolf when their own recreation picker asks for it; scored on a guest card. -->
+  <JobDef>
+    <defName>ColonyGolf_PlayGuest</defName>
+    <driverClass>ColonyGolf.JobDriver_PlayGolf</driverClass>
+    <reportString>golfing as a guest.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyMaxParticipants>3</joyMaxParticipants>
+    <joyKind>ColonyGolf_Golf</joyKind>
+    <joyGainRate>1</joyGainRate>
+  </JobDef>
+
   <!-- v0.9: a colonist's match against a visiting golfer (ordered from the Challenge a visitor button). -->
   <JobDef>
     <defName>ColonyGolf_PlayMatch</defName>

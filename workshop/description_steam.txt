@@ -70,6 +70,15 @@
 [*] Keep them safe, fed and rested, and keep the course clean, or they leave unhappy.
 [/list]
 
+[b]Guests from Hospitality and Hotels and Recreation (optional)[/b]
+[list]
+[*] If you also run [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3509486825]Hospitality[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3814336747]Hotels and Recreation[/url], their guests can pick golf when they want recreation, the same way they pick other joy activities.
+[*] Guests play a practice hole or a few holes of your course while they stay, using their own clubs. They stay inside their guest area (Hospitality) or the hotel area (Hotels and Recreation), and you can forbid a tee or hole to keep them off it.
+[*] They pay a small green fee per hole when they have silver to spare (Hospitality guests pay from their pockets, Hotels and Recreation guests through the hotel's own sales), and golf's joy and mood boosts help their mood, which both mods use to rate a stay.
+[*] Their scores go on the scoreboard and in Tournament History with a teal GUESTS tag. They never touch your colonists' levels, records or the leaderboard, and the course is closed to them during tournaments.
+[*] This is a soft add-on: neither mod is required, there is no load order to set and no Harmony patch. Turn it off, or turn off the green fee, in the mod settings.
+[/list]
+
 [b]Challenges[/b]
 [list]
 [*] Send your best golfer to challenge a visitor to a match. A win gives a mood boost; a loss stings.
@@ -77,8 +86,7 @@
 
 [b]Settings[/b]
 [list]
-[*] Options > Mod settings > Colony Golf lets you turn visitors off, change how often they come, and scale green fees (including 0x).
-[*] Sound effects are original and CC0.
+[*] Options > Mod settings > Colony Golf lets you turn visitors off, change how often they come, and scale green fees (including 0x). A second section turns guest golf and guest green fees on or off.
 [/list]
 
 [hr][/hr]
@@ -87,10 +95,11 @@
 [list]
 [*] RimWorld 1.6 and 1.7 (separate builds are included and load automatically).
 [*] No Harmony and no DLC required. Everything uses the base game's systems.
+[*] No Harmony patches, so nothing here conflicts with other mods' patches. Colony Golf adds its own defs and doesn't edit vanilla ones.
+[*] Hospitality and Hotels and Recreation: optional, no load order needed (see Guests above). Real-world reports are welcome!
 [*] Safe to add to an existing save. Golf levels and records are stored by the mod, not as vanilla skills.
-[*] Saves from earlier test versions of this mod are meant to load fine: every new saved value has a default. The v0.8 to v0.9 upgrade is the one that was checked most closely.
-[*] Removing the mod from a save that has been using it is not tested. Please keep a backup first.
-[*] Other mods that change pawn behavior or visitor groups may interact in ways I haven't tested.
+[*] Removing the mod mid-save isn't tested, so keep a backup.
+[*] Other mods that change pawn behavior or visitor groups are untested.
 [/list]
 
 [h2]Known limitations[/h2]
@@ -99,20 +108,14 @@
 [*] Visiting golfers walk the course; they don't use carts.
 [*] The game's weather affects play, but there is no night golf or lighting yet.
 [*] English only for now.
-[*] The mod has had limited real-world testing and has not been tested with large mod lists. Please report anything strange.
-[*] If a visit ends in a way you didn't expect, tell me what the visitors were doing at the time.
+[*] Not yet tested with large mod lists. Please report anything strange.
 [/list]
 
-[h2]Changelog summary[/h2]
+[h2]Recent changes[/h2]
 [list]
-[*] [b]1.0.1[/b]: fixed a red error when a colonist finished building a golf bag rack (the frame was missing storage settings).
-[*] [b]1.0[/b]: first Workshop release. Workshop preview, description and version number. No gameplay changes from 0.9.2.
-[*] [b]0.9.2[/b]: redrew the golf bag rack so all 4 rotations look right.
-[*] [b]0.9.1[/b]: polish pass: clearer text, a smoother Challenge button, steadier tournament history, a fix for the minimum green fee, and visitors only on home maps.
-[*] [b]0.9[/b]: visiting golfers, borrowed clubs, green fees, goodwill, challenge matches, course rating and mod settings.
-[*] [b]0.8[/b]: wind, rain, fog, snow and storms, windsock, seasonal majors.
-[*] [b]0.7[/b]: doglegs, trees and hedges, clubhouse, per-hole scorecard.
-[*] [b]0.6 and earlier[/b]: golf carts, club sets, terrain painting, tournaments, trophies, leaderboard, golf personalities.
+[*] [b]1.1[/b]: optional guest golf for Hospitality and Hotels and Recreation, plus new mod settings.
+[*] [b]1.0.1[/b]: fixed a red error when building a golf bag rack.
+[*] [b]1.0[/b]: first Workshop release.
 [/list]
 
 [h2]Feedback[/h2]

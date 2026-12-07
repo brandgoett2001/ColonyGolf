@@ -65,6 +65,7 @@ namespace ColonyGolf
         // v0.9: visiting golfers.
         public static IncidentDef ColonyGolf_VisitingGolfers;
         public static JobDef ColonyGolf_PlayVisitor;
+        public static JobDef ColonyGolf_PlayGuest;
         public static JobDef ColonyGolf_PlayMatch;
         public static JobDef ColonyGolf_BorrowClubs;
         public static DutyDef ColonyGolf_VisitGolf;

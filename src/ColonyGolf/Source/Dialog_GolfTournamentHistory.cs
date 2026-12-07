@@ -16,7 +16,7 @@ namespace ColonyGolf
         private Vector2 standingsScroll;
         private int selected; // index into the list shown (live visit first, then Results newest first)
         private bool liveKnown;
-        private bool hadLive;
+        private int liveCount;
         private const float RowHeight = 46f;
         private const float StandRow = 28f;
 
@@ -38,20 +38,24 @@ namespace ColonyGolf
             GolfTournamentComponent t = GolfTournamentComponent.For(map);
             IReadOnlyList<TournamentRecord> results = t?.Results;
             // v0.9: a visit underway is shown live at the top.
+            // v1.1: guests of other mods (Hospitality / Hotels and Recreation) can be live at the same time.
+            var lives = new List<TournamentRecord>();
             TournamentRecord live = GolfVisitorComponent.For(map)?.LiveRecord();
-            if (live != null)
+            if (live != null) lives.Add(live);
+            TournamentRecord guestLive = GolfGuestComponent.For(map)?.LiveRecord();
+            if (guestLive != null) lives.Add(guestLive);
+            if (lives.Count > 0)
             {
-                var withLive = new List<TournamentRecord> { live };
+                var withLive = new List<TournamentRecord>(lives);
                 if (results != null) withLive.AddRange(results);
                 results = withLive;
             }
-            // Keep the same row selected when the live visit row appears or disappears above it.
-            bool hasLive = live != null;
-            if (!liveKnown) { liveKnown = true; hadLive = hasLive; }
-            else if (hasLive != hadLive)
+            // Keep the same row selected when a live row appears or disappears above it.
+            if (!liveKnown) { liveKnown = true; liveCount = lives.Count; }
+            else if (lives.Count != liveCount)
             {
-                selected = Mathf.Max(0, selected + (hasLive ? 1 : -1));
-                hadLive = hasLive;
+                selected = Mathf.Max(0, selected + (lives.Count - liveCount));
+                liveCount = lives.Count;
             }
             int count = results?.Count ?? 0;
             if (selected >= count) selected = 0;
@@ -125,7 +129,7 @@ namespace ColonyGolf
                     Text.Font = GameFont.Tiny;
                     Text.Anchor = TextAnchor.MiddleRight;
                     GUI.color = VisitorColor;
-                    Widgets.Label(new Rect(row.xMax - tagWidth - 4f, row.y + 3f, tagWidth, 20f), "VISITORS");
+                    Widgets.Label(new Rect(row.xMax - tagWidth - 4f, row.y + 3f, tagWidth, 20f), r.IsGuests ? "GUESTS" : "VISITORS");
                     Text.Anchor = TextAnchor.MiddleLeft;
                     Text.Font = GameFont.Small;
                     GUI.color = Color.white;
@@ -150,7 +154,7 @@ namespace ColonyGolf
             if (r.IsMajor) GUI.color = GolfSeasons.AccentColor(r.majorSeason);
             if (r.isVisit)
             {
-                head = $"Visitors from {r.visitFaction ?? "afar"}";
+                head = r.IsGuests ? $"Guests from {r.visitFaction ?? "afar"}" : $"Visitors from {r.visitFaction ?? "afar"}";
                 GUI.color = VisitorColor;
             }
             Widgets.Label(new Rect(rect.x, y, rect.width, 28f), r.number > 0 || r.isVisit ? head : "Past tournament");
@@ -163,8 +167,13 @@ namespace ColonyGolf
             {
                 string mood = string.IsNullOrEmpty(r.visitUnhappy) ? "left happy" : $"left unhappy ({r.visitUnhappy})";
                 string gw = r.visitGoodwill == 0 ? "" : $", goodwill {(r.visitGoodwill > 0 ? "+" : "")}{r.visitGoodwill}";
-                info = r.visitLive ? "Visiting golfers, playing now (live scorecard; not a tournament)   |   " + info
-                    : $"Visiting golfers (not a tournament): paid {r.visitPaid} silver{gw}, {mood}   |   " + info;
+                if (r.IsGuests)
+                    info = (r.visitLive ? "Guests golfing now (live scorecard; not a tournament)" : $"Guests (not a tournament): paid {r.visitPaid} silver in green fees")
+                        + (string.IsNullOrEmpty(r.visitSource) ? "" : $", via {r.visitSource}") + "   |   " + info;
+                else if (r.visitLive)
+                    info = "Visiting golfers, playing now (live scorecard; not a tournament)   |   " + info;
+                else
+                    info = $"Visiting golfers (not a tournament): paid {r.visitPaid} silver{gw}, {mood}   |   " + info;
             }
             else if (!r.calledOff && !string.IsNullOrEmpty(r.winnerName))
             {

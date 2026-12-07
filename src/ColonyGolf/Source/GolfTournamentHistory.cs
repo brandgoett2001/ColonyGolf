@@ -91,6 +91,9 @@ namespace ColonyGolf
         public int visitPaid;
         public int visitGoodwill;
         public string visitUnhappy;
+        public string visitKind;         // v1.1: "guests" for Hospitality / Hotels and Recreation guests, else null (visiting golfers)
+        public string visitSource;       // v1.1: which mod the guests came with
+        public bool IsGuests => isVisit && visitKind == "guests";
         public List<TournamentStanding> standings = new List<TournamentStanding>();
         public string headline;
 
@@ -99,6 +102,7 @@ namespace ColonyGolf
             if (isVisit)
             {
                 string best = hasWinningScore && !string.IsNullOrEmpty(winnerName) ? $", best {winnerName} {GolfUtility.ToParString(winnerToPar)}" : "";
+                if (IsGuests) return $"Guests from {visitFaction ?? "afar"}{best}, green fees {visitPaid} silver";
                 return $"Visitors from {visitFaction ?? "afar"}{best}, paid {visitPaid} silver";
             }
             string tag = IsMajor ? $" [{majorName}]" : "";
@@ -111,6 +115,12 @@ namespace ColonyGolf
 
         public string ListTitle()
         {
+            if (IsGuests)
+            {
+                string who = hasWinningScore && !string.IsNullOrEmpty(winnerName)
+                    ? $"{winnerName.Replace(" (guest pro)", "").Replace(" (guest)", "")}  {GolfUtility.ToParString(winnerToPar)}" : "no holes played";
+                return visitLive ? $"Guests (live): {who}" : $"Guests: {who}";
+            }
             if (isVisit && visitLive)
             {
                 return !hasWinningScore || string.IsNullOrEmpty(winnerName) ? "Visitors: playing now"
@@ -136,9 +146,10 @@ namespace ColonyGolf
             if (calledOff && !string.IsNullOrEmpty(callOffReason)) bits.Add(callOffReason);
             if (isVisit)
             {
-                bits.Insert(0, visitFaction ?? "visitors");
+                bits.Insert(0, visitFaction ?? (IsGuests ? "guests" : "visitors"));
+                if (IsGuests && !string.IsNullOrEmpty(visitSource)) bits.Add(visitSource);
                 if (visitLive) bits.Add("playing now");
-                else bits.Add(visitPaid + " silver");
+                else bits.Add(visitPaid + (IsGuests ? " silver in fees" : " silver"));
                 if (!string.IsNullOrEmpty(visitUnhappy)) bits.Add("unhappy (" + visitUnhappy + ")");
             }
             return bits.Count == 0 ? "Details not recorded" : string.Join("  ·  ", bits);
@@ -167,6 +178,8 @@ namespace ColonyGolf
             Scribe_Values.Look(ref visitPaid, "visitPaid", 0);
             Scribe_Values.Look(ref visitGoodwill, "visitGoodwill", 0);
             Scribe_Values.Look(ref visitUnhappy, "visitUnhappy");
+            Scribe_Values.Look(ref visitKind, "visitKind");
+            Scribe_Values.Look(ref visitSource, "visitSource");
             Scribe_Collections.Look(ref standings, "standings", LookMode.Deep);
             Scribe_Values.Look(ref headline, "headline");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)

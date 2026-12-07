@@ -100,6 +100,36 @@ for f in glob.glob(f"{MOD}/Defs/**/*.xml", recursive=True):
         if bld.find("fixedStorageSettings") is None and bld.find("defaultStorageSettings") is None:
             fail(f"{name}: storage building needs fixedStorageSettings or defaultStorageSettings")
 
+# v1.1 soft integration: Hospitality and Hotels and Recreation must stay optional.
+# No Harmony, no compile-time reference to either mod, and no dependency or load order in About.xml.
+about = open(f"{MOD}/About/About.xml", encoding="utf-8").read()
+for token in ("Orion.Hospitality", "ROBTRG.HotelsAndRecreation", "HotelsAndRecreation"):
+    # Mentioning a mod in the description text is fine; declaring it as a dependency or load order is not.
+    for tag in ("modDependencies", "loadAfter", "loadBefore", "forceLoadAfter", "forceLoadBefore", "incompatibleWith", "modDependenciesByVersion", "loadAfterByVersion"):
+        m = re.search(rf"<{tag}>(.*?)</{tag}>", about, re.S)
+        if m and token in m.group(1):
+            fail(f"About.xml lists {token} in <{tag}>: guest golf must stay an optional soft integration")
+csproj = open("src/ColonyGolf/ColonyGolf.csproj", encoding="utf-8").read()
+for bad in ("Harmony", "Hospitality", "RJWHotel", "HotelsAndRecreation"):
+    if bad.lower() in csproj.lower():
+        fail(f"csproj references {bad}: the mod must compile without it")
+for f in glob.glob("src/ColonyGolf/Source/*.cs"):
+    text = open(f, encoding="utf-8").read()
+    for m in re.finditer(r"^\s*using\s+([\w.]+)\s*;", text, re.M):
+        ns = m.group(1)
+        if ns.startswith(("HarmonyLib", "Hospitality", "RJWHotel")):
+            fail(f"{os.path.basename(f)}: 'using {ns}' is a compile-time reference to another mod")
+    if "[HarmonyPatch" in text:
+        fail(f"{os.path.basename(f)}: Harmony patch found (v1.1 stays patch-free)")
+for dll in ("1.6", "1.7"):
+    raw = open(f"{MOD}/{dll}/Assemblies/ColonyGolf.dll", "rb").read()
+    for bad in (b"0Harmony", b"Hospitality, Version", b"RJWHotel, Version"):
+        if bad in raw:
+            fail(f"{dll} DLL has an assembly reference ({bad.decode()}) to another mod")
+# The guest job must exist (JobDefOf field check above covers the DefOf side).
+if "ColonyGolf_PlayGuest" not in open(f"{MOD}/Defs/JobDefs/Jobs_Golf.xml", encoding="utf-8").read():
+    fail("Jobs_Golf.xml has no ColonyGolf_PlayGuest")
+
 for p in ("About/About.xml", "About/Preview.png", "1.6/Assemblies/ColonyGolf.dll", "1.7/Assemblies/ColonyGolf.dll", "LoadFolders.xml"):
     if not os.path.exists(f"{MOD}/{p}"): fail(f"missing {p}")
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")
