@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
+  <!-- Kept for orders placed by v1.1 and earlier saves. New orders use the tree or hedge
+       designation below, so the order itself records what kind of foliage to plant. -->
   <DesignationDef>
     <defName>ColonyGolf_PlantFoliage</defName>
     <texturePath>Things/Mote/ColonyGolf_PlantFoliage</texturePath>
+    <targetType>Cell</targetType>
+    <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
+  </DesignationDef>
+
+  <DesignationDef>
+    <defName>ColonyGolf_PlantTree</defName>
+    <texturePath>Things/Mote/ColonyGolf_PlantFoliage</texturePath>
+    <targetType>Cell</targetType>
+    <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
+  </DesignationDef>
+
+  <!-- Hedge orders get their own marker (a hedge in a planter), so a marked hedge no longer
+       shows the tree icon. -->
+  <DesignationDef>
+    <defName>ColonyGolf_PlantHedge</defName>
+    <texturePath>Things/Mote/ColonyGolf_PlantHedge</texturePath>
     <targetType>Cell</targetType>
     <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
   </DesignationDef>

@@ -13,7 +13,8 @@ namespace ColonyGolf
         public bool holed;
         public bool putt;         // rolled along the ground the whole way
         public bool water;        // splashed: costs a penalty stroke, ball dropped at 'rest'
-        public Vector3 splash;    // where it went into the water
+        public Vector3 splash;    // where it went into the water (or where a lost ball disappeared)
+        public bool lostBall;     // v1.2 lost-ball surface: costs a penalty stroke, 'rest' is where this stroke was played from
         public bool bunker;       // came to rest in a bunker
         public bool stuckInBunker;// failed to get out of a bunker
         public bool treeHit;      // clipped a tree or hedge in flight and dropped near it
@@ -238,28 +239,14 @@ namespace ColonyGolf
                 r.landing = hit;
                 Vector3 side = new Vector3(shotDir.z, 0f, -shotDir.x);
                 r.rest = ClampToMap(hit - shotDir * Rand.Range(0.3f, 1.5f) + side * Rand.Range(-1f, 1f), map);
-                if (GolfTerrain.LieAt(r.rest.ToIntVec3(), map) == GolfLie.Water)
-                {
-                    r.water = true;
-                    r.splash = r.rest;
-                    r.rest = DropSpot(r.splash, ball, cup, map, pawn);
-                    r.restLie = GolfTerrain.LieAt(r.rest.ToIntVec3(), map);
-                    return r;
-                }
+                if (TryApplyHazard(ref r, r.rest, ball, cup, map, pawn)) return r;
                 FinishRest(ref r, map, pawn, ball, cup);
                 return r;
             }
 
-            // Water at the landing spot: splash.
+            // Water at the landing spot: splash. A lost-ball surface: penalty, replay from where this stroke was played.
             GolfLie landLie = GolfTerrain.LieAt(r.landing.ToIntVec3(), map);
-            if (landLie == GolfLie.Water)
-            {
-                r.water = true;
-                r.splash = r.landing;
-                r.rest = DropSpot(r.landing, ball, cup, map, pawn);
-                r.restLie = GolfTerrain.LieAt(r.rest.ToIntVec3(), map);
-                return r;
-            }
+            if (TryApplyHazard(ref r, r.landing, ball, cup, map, pawn)) return r;
 
             // Roll out, stopping at walls; rolling into water is a splash too.
             float snow = GolfWeather.SnowDepthAt(map, r.landing.ToIntVec3());
@@ -272,16 +259,12 @@ namespace ColonyGolf
             {
                 Vector3 next = r.landing + rollDir * t;
                 IntVec3 c = next.ToIntVec3();
-                if (!c.InBounds(map) || !c.Walkable(map) || GolfObstacles.ObstacleAt(c, map) != null) break;
+                if (!c.InBounds(map)) break;
+                // v1.2: a thing that swallows the ball (for example a tar pit marked lost ball, or water) can be
+                // impassable, so check hazards before the roll stops at walls and obstacles.
+                if (TryApplyHazard(ref r, next, ball, cup, map, pawn)) return r;
+                if (!c.Walkable(map) || GolfObstacles.ObstacleAt(c, map) != null) break;
                 rest = next;
-                if (GolfTerrain.LieAt(c, map) == GolfLie.Water)
-                {
-                    r.water = true;
-                    r.splash = next;
-                    r.rest = DropSpot(next, ball, cup, map, pawn);
-                    r.restLie = GolfTerrain.LieAt(r.rest.ToIntVec3(), map);
-                    return r;
-                }
                 // A ball rolling over the cup sometimes drops in.
                 if ((next - cup).MagnitudeHorizontal() < 0.25f && Rand.Chance(0.12f))
                 {
@@ -361,6 +344,8 @@ namespace ColonyGolf
         private static void FinishRest(ref GolfShotResult r, Map map, Pawn pawn, Vector3 from, Vector3 cup)
         {
             r.rest = ClampToMap(r.rest, map);
+            // Putts and missed putts end here too: a putt that finishes in water or on a lost-ball surface is a hazard.
+            if (TryApplyHazard(ref r, r.rest, from, cup, map, pawn)) return;
             IntVec3 cell = r.rest.ToIntVec3();
             if (!GoodBallCell(cell, map, pawn, allowWater: false))
             {
@@ -395,10 +380,54 @@ namespace ColonyGolf
             return result;
         }
 
+        /// <summary>
+        /// v1.2: water hazard or lost-ball surface where the ball ended up.
+        /// Water: one penalty stroke, drop near where it went in (not nearer the cup).
+        /// Lost ball: one penalty stroke, and the next stroke is played from where this one
+        /// was played (stroke and distance, Rules of Golf 18.2). If that spot is itself a
+        /// hazard or blocked, the nearest good spot to it is used instead.
+        /// </summary>
+        private static bool TryApplyHazard(ref GolfShotResult r, Vector3 where, Vector3 from, Vector3 cup, Map map, Pawn pawn)
+        {
+            GolfLie lie = GolfTerrain.LieAt(where.ToIntVec3(), map);
+            if (lie == GolfLie.Water)
+            {
+                r.water = true;
+                r.splash = where;
+                r.rest = DropSpot(where, from, cup, map, pawn);
+                r.restLie = GolfTerrain.LieAt(r.rest.ToIntVec3(), map);
+                return true;
+            }
+            if (lie == GolfLie.LostBall)
+            {
+                r.lostBall = true;
+                r.splash = where;
+                r.rest = ReplaySpot(from, map, pawn);
+                r.restLie = GolfTerrain.LieAt(r.rest.ToIntVec3(), map);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>Where the next stroke is played after a lost ball: where this stroke was played from.</summary>
+        private static Vector3 ReplaySpot(Vector3 from, Map map, Pawn pawn)
+        {
+            IntVec3 c = from.ToIntVec3();
+            if (GoodBallCell(c, map, pawn, allowWater: false))
+            {
+                Vector3 keep = from;
+                keep.y = 0f;
+                return keep;
+            }
+            Vector3 good = NearestGoodCell(c, map, pawn, c).ToVector3Shifted();
+            good.y = 0f;
+            return good;
+        }
+
         public static bool GoodBallCell(IntVec3 c, Map map, Pawn pawn, bool allowWater)
         {
             if (!c.InBounds(map) || !c.Standable(map)) return false;
-            if (!allowWater && GolfTerrain.LieAt(c, map) == GolfLie.Water) return false;
+            if (!allowWater && GolfTerrain.IsHazard(GolfTerrain.LieAt(c, map))) return false;
             if (pawn != null && (c.IsForbidden(pawn) || !pawn.CanReach(c, PathEndMode.OnCell, Danger.None))) return false;
             return true;
         }

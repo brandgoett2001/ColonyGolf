@@ -1,5 +1,62 @@
 # Colony Golf changelog
 
+## v1.2.0
+Two things: a fix for a red error reported on the Workshop (TurtleShroom, with Smarter Construction installed), and a new way for other mods to mark golf surfaces. Saves from v1.x are compatible (nothing new is saved).
+
+### Fixed: "threw exception in WorkGiver ColonyGolf_WorkPlantFoliage ... Invalid ThingRequest ThingRequest(group Undefined)"
+- Cause: the golf tree and hedge planting work giver only looks at marked cells, and its def set `scanCells` true. But `WorkGiverDef.scanThings` **defaults to true**, so the game also ran the thing search for it. That search uses the scanner's `PotentialWorkThingRequest`, which defaults to `ThingRequest(group Undefined)`, and `ListerThings.ThingsMatching` throws on an undefined request. Smarter Construction, Hospitality and Seamless Pockets show up in the stack only because they patch `JobGiver_Work.TryIssueJobPackage`; Smarter Construction's transpiler only makes finish-frame construction prioritized and doesn't change which branch runs. The error is caught per work giver, so the colonist skips golf planting for that think and carries on, but it spams the log.
+- Fix:
+  - Def: `<scanThings>false</scanThings>` on `ColonyGolf_WorkPlantFoliage`, so the game never searches for things for it (the same pattern as vanilla cell-only work givers).
+  - Code, as a safety net: `PotentialWorkThingRequest` returns `ThingRequest.ForGroup(ThingRequestGroup.Nothing)` (a valid, empty request) instead of Undefined, and `PotentialWorkThingsGlobal` returns an empty list instead of null.
+  - `ShouldSkip` returns true when the map has no golf tree or hedge planting orders, so the work giver is skipped entirely when there is nothing to plant (small performance win too).
+- This is the mod's only WorkGiver. The visitor and guest job givers don't use the work search.
+
+### Fixed: white glow outline around the golf tree and hedge markers
+- What happened: after the dark circles were removed, every marker had a soft white glow outline.
+- Cause: when the dark disc was removed, a thin pale "halo" was added around the marker icons so they would read on dark ground. On the map it looked like a white rim.
+- Fix: the halo is gone. The markers are just the small painted oak or hedge with its own dark outline, a bit see-through (85%), like the game's own designation markers.
+- Edge colour: the art script blurred and resized the whole image, including the fully transparent pixels, which are black. That can darken the edge. It now blurs in premultiplied alpha, and the colour of the painted pixels is spread into the transparent area, so filtering and mipmaps can't pull a black or white fringe into the edge. The hedge plant and the old hedge building textures get the same treatment.
+- `tools_validate.py` now also fails on a light halo outside the icon and on white transparent pixels.
+
+### Fixed: dark circles around golf trees and hedges
+- What happened: after the art pass, every marked or planted golf tree and hedge sat on a dark, semi-opaque round disc about one cell wide.
+- Cause: the art pass put a dark backing disc (a translucent dark green circle) behind the two order-marker textures, `Things/Mote/ColonyGolf_PlantFoliage.png` (tree order) and `Things/Mote/ColonyGolf_PlantHedge.png` (hedge order). The game draws a designation marker as a one-cell square, so the disc covered the whole cell under the tree or hedge. The planting code was not at fault: it removes the order when the plant is put down (the job driver does this before it spawns the plant), and no plant def adds a shadow. The hedge plant textures also had a small baked ground shadow, which was removed too.
+- Fix: the discs are gone. The markers are just the small painted oak or hedge, with a thin, soft pale halo so they stay readable on dark ground, like the game's own designation markers. The hedge plants have no baked shadow.
+- New check in `tools_validate.py`: fails if a marker or hedge texture has a dark disc or shadow near its edge (it fails on the previous build's art).
+
+### Changed: art pass on the golf hedge and the planting markers
+- The golf hedge and tree looked cartoony next to the game's own plants. Redrawn in the game's painted style (muted olive palette, soft dabbed leaf texture, thin wobbly dark outline, lighter clipped top and darker front, soft ground shadow), 64x64 like the vanilla bush, drawn at 1.1x:
+  - `Things/Plant/ColonyGolf_Hedge.png` (the planted golf hedge, also the Golf hedge button's icon)
+  - `Things/Building/ColonyGolf/Hedge.png` (the old v0.7 hedge building in old saves): the orange wooden planter is gone, it is the same boxwood look
+  - `Things/Mote/ColonyGolf_PlantHedge.png` and `Things/Mote/ColonyGolf_PlantFoliage.png` (the order markers on marked cells). The round "lollipop" tree was the old tree marker; it is now a small painted oak on a soft dark disc.
+- The Golf tree tool plants vanilla trees (oak by default), so the trees themselves and the tool's icon are the game's own art and are unchanged.
+- Winter: the hedge is boxwood, so it stays green all year (no leafless art). The muted olive palette sits next to snow and the vanilla leafless plants without clashing.
+- The art is original and code-made: `art/make_art_v12.py`, credits in `ColonyGolf/LICENSE-Art.txt`.
+
+### Fixed: marking a golf hedge planted a golf tree
+- What happened: a golf hedge was marked on the Golf tab, and the colonist planted a golf tree instead. Marking a tree worked.
+- Cause: the tree tool and the hedge tool placed the **same** planting order, and its marker is a tree icon. Which plant to put down was kept separately, in a side list on the map matched to the cells by position. So a hedge order looked exactly like a tree order, and nothing tied the order itself to "hedge".
+- Fix:
+  - The hedge tool now places its own hedge order, with a new marker showing a hedge in a planter. The tree tool places a tree order. The old shared order is still read for orders placed before this fix.
+  - The order now decides the kind: a hedge order only ever plants a shrub (bush, brambles, berry bush, low shrubs), and a tree order only ever plants a tree. If the stored species doesn't match the order, the default for that kind is used (bush for hedges, oak for trees).
+  - The planting job now carries the plant it will put down, saved with the job.
+  - The side list of species is now a dictionary keyed by cell instead of two lists matched by position. Orders saved by earlier versions are carried over.
+- Follow-up (the marker was a hedge, the preview was a hedge, but it still planted a tree): so the order, marker and preview were right, and the problem was in the plant that ended up on the ground. A full audit of the path (tool, species list and default, order, per-cell species, work giver, `job.plantDefToSow`, driver, `GenSpawn.Spawn`) and of the vanilla plant defs (`tools/sim_hedge_flow.py` runs the whole flow on the real Core defs) found no place where the mod picks a tree for a hedge, and the vanilla bush, brambles, berry bush and low shrubs are not trees. So the hedge no longer depends on vanilla bushes at all:
+  - New plant def `ColonyGolf_HedgePlant` ("golf hedge"): its own clipped-hedge art (`Textures/Things/Plant/ColonyGolf_Hedge.png`), not a tree by any test (no Wood harvest tag, no `forceIsTree`, no tree category, no tree parent), never grows wild, practically never dies of old age, can't be blighted, and is planted fully grown. It is the first and default option of the Golf hedge tool. Bush, brambles, berry bush and low shrubs are still in the right-click menu.
+  - Planting now double-checks itself: if the plant on the cell afterwards isn't the one the job was told to plant, the log says so (a warning that names the plant that is there instead). It also logs each hedge or tree marked and planted (one line each), so a wrong plant can be traced from `Player.log`.
+  - New check `tools/sim_hedge_flow.py` (also run by `tools_validate.py`): simulates marking and planting for every hedge option, a hedge order with no or a wrong stored species, and mixed tree and hedge marking, and fails if anything that can be planted as a hedge is a tree or uses a tree texture.
+- Not caused by the v1.2 crash fix: the tree and hedge tools and the species storage are the same as in v0.7.1 through v1.1, so this was already there before v1.2.
+- The modders guide (`docs/MODDERS.md`) is now also inside the mod folder (`ColonyGolf/docs/MODDERS.md`), so it goes out with the Workshop upload.
+
+### New: golf surfaces for other mods (`ColonyGolf.GolfSurfaceExtension`)
+- A DefModExtension that any mod or XML patch can put on any TerrainDef or ThingDef to make it count as `Fairway`, `Rough`, `Bunker`, `Water` (water hazard) or `LostBall`.
+- Lost ball: one penalty stroke, and the next stroke is played from where this one was played (stroke and distance, Rules of Golf 18.2). No drop near the lost spot, unlike water, which drops near where the ball went in. The ball disappears where it was lost with a small dust puff and a "Lost ball! +1" callout.
+- Terrain priority: Colony Golf's own painted golf terrain > extension on the terrain > vanilla water (`IsWater`) > plain ground. A spawned thing in the cell with the extension then replaces the ground lie (the ball lies on the thing); with several, the most severe wins.
+- Things are only checked in the cells a shot lands on, rolls through or rests on (the same points where water is checked today), so there is no map-wide scan.
+- Putts that finish in water now count as a water hazard too (before, the ball was quietly moved to the nearest dry cell with no penalty).
+- Balls are never dropped in a lost-ball cell, and golf trees and hedges can't be planted on one.
+- No Harmony, no dependency, no load order. Modder guide with a copy-paste patch: `docs/MODDERS.md`.
+
 ## v1.1.0
 Guest golfers: optional support for Hospitality and Hotels and Recreation. Colony Golf still loads and works exactly the same with neither mod; saves from v1.0.x are compatible (every new saved value has a default).
 - How guests find golf: no Harmony patches, no hard dependency, no load order, no compile-time reference to either mod. Colony Golf detects each mod at run time (`ModsConfig.IsActive` plus a type lookup) and talks to them with guarded reflection. If anything isn't found it logs one line and the guest support just stays off.
@@ -13,7 +70,7 @@ Guest golfers: optional support for Hospitality and Hotels and Recreation. Colon
 - Dev tools: a new entry on a course tee, "Guests: who can golf right now", lists every guest from those mods and why they can or can't golf.
 - Validator: now also checks that the About file has no dependency or load order for those mods, the project and source have no reference to them or to Harmony, and the built DLLs have no assembly reference to them.
 - Pre-release review (checked against the shipped assemblies and public source of Hospitality (Continued) 1.2.0 and Hotels and Recreation 5.0.4, for both 1.6 and 1.7): every type, field and method signature we bind by name exists. Hardening from it: package ids are matched without regard to case; guests' resting balls are also kept inside their allowed area (Hospitality guest area); a tee or hole forbidden mid-round now ends a guest's round for Hotels and Recreation guests too; the joy giver's guest branch can no longer raise repeated errors (one logged error at most); the settings window says when a guest mod is installed but its version isn't supported.
-- Not tested in game: this was written and compiled against both mods' public source and API, but not run with them installed (no game or mod DLLs in the build environment). In-game reports are welcome; the dev tool on a course tee ("Guests: who can golf right now") is the diagnostic.
+- Not tested in game: this was written and compiled against both mods' public source and API, but not run with them installed (no game or mod DLLs in the build environment). See INSTALL.md for a test checklist.
 
 ## v1.0.1
 Fixed a red error when a colonist finished building a golf bag rack (RimWorld 1.7.5028).

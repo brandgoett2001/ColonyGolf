@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v1.2: the golf hedge is its own plant def, not a borrowed vanilla bush. It is never a tree
+       (no harvestTag Wood, no forceIsTree, no treeCategory, no tree parent), has its own clipped
+       hedge art, never grows wild, lives practically forever and is established when planted.
+       GolfFoliage.IsShrubDef treats it as a hedge for the shot physics and the course score. -->
+  <ThingDef ParentName="PlantBaseNonEdible">
+    <defName>ColonyGolf_HedgePlant</defName>
+    <label>golf hedge</label>
+    <description>A clipped hedge planted along a golf course. Low shots over it can be knocked down and rolling balls stop against it.</description>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Beauty>1</Beauty>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Plant/ColonyGolf_Hedge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <selectable>true</selectable>
+    <neverMultiSelect>false</neverMultiSelect>
+    <fillPercent>0.20</fillPercent>
+    <pathCost>30</pathCost>
+    <plant>
+      <fertilityMin>0</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <growDays>1</growDays>
+      <lifespanDaysPerGrowDays>1000</lifespanDaysPerGrowDays>
+      <visualSizeRange>1~1</visualSizeRange>
+      <topWindExposure>0</topWindExposure>
+      <allowAutoCut>false</allowAutoCut>
+      <neverBlightable>true</neverBlightable>
+      <dieFromToxicFallout>false</dieFromToxicFallout>
+      <wildClusterWeight>0</wildClusterWeight>
+      <purpose>Misc</purpose>
+    </plant>
+  </ThingDef>
+
+</Defs>

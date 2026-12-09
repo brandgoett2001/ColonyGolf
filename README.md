@@ -8,6 +8,12 @@ A [RimWorld](https://rimworldgame.com/) mod by **Krab Shack Games**. Your coloni
 
 Works with RimWorld **1.6** and **1.7**. No other mods or DLC are required, and it is safe to add to an existing save. Hospitality and Hotels and Recreation are optional: if you use either, their guests can play your course (see below).
 
+## What's new in v1.2
+
+- **Crash fix:** the golf tree and hedge planting work no longer throws a red "Invalid ThingRequest" error when other mods patch the work search.
+- **Golf hedges:** the Golf hedge tool plants its own clipped hedge plant (painted to match the game's style) instead of borrowing a vanilla bush, and it has its own order marker. Golf trees are still the game's own trees.
+- **Golf surfaces for other mods:** a small extension lets other mods mark any terrain or thing as fairway, rough, bunker, water hazard or lost ball. See [docs/MODDERS.md](docs/MODDERS.md).
+
 ## What's new in v1.1
 
 Optional guest golf for [Hospitality](https://steamcommunity.com/sharedfiles/filedetails/?id=3509486825) and [Hotels and Recreation](https://steamcommunity.com/sharedfiles/filedetails/?id=3814336747). Their guests can pick golf for recreation, play a practice hole or a few holes of your course (inside their guest or hotel area), pay a small green fee, and show up on the scoreboard and in Tournament History with a GUESTS tag. New toggles under Options > Mod settings > Colony Golf turn guest golf and guest green fees on or off.

@@ -429,7 +429,8 @@ namespace ColonyGolf
                 MoteMaker.ThrowText(pawn.DrawPos + new Vector3(0f, 0f, 0.6f), map, "Cutting the corner!", new Color(1f, 0.85f, 0.5f), 2.5f);
             }
             GolfShotResult shot = GolfShot.Simulate(pawn, map, ballPos, cup, strokesTaken, aim);
-            if (shot.water) strokesTaken++; // penalty stroke
+            bool penalty = shot.water || shot.lostBall;
+            if (penalty) strokesTaken++; // penalty stroke (water hazard or lost ball)
 
             // The swing: a quick lunge toward the hole plus a club sound.
             pawn.Drawer?.Notify_MeleeAttackOn(Hole);
@@ -458,6 +459,15 @@ namespace ColonyGolf
                 visualRest = shot.splash;
                 text = pickedUp ? "Splash! Picked up" : "Splash! +1";
                 color = new Color(0.55f, 0.75f, 1f);
+            }
+            else if (shot.lostBall)
+            {
+                // v1.2: lost-ball surface. The ball disappears where it was lost; the next stroke
+                // is replayed from where this one was played (shot.rest).
+                finish = BallFinish.Lost;
+                visualRest = shot.splash;
+                text = pickedUp ? "Lost ball! Picked up" : "Lost ball! +1";
+                color = new Color(0.85f, 0.7f, 0.6f);
             }
             else
             {
@@ -490,12 +500,12 @@ namespace ColonyGolf
             }
             job.SetTarget(BallInd, nextCell);
 
-            if (!shot.holed && !shot.water)
+            if (!shot.holed && !penalty)
             {
                 // A resting ball sits a little toward the cup so the golfer doesn't hide it.
                 visualRest = RestPosFrom(nextCell, cup, shot.rest);
             }
-            ballPos = shot.water ? shot.rest : visualRest;
+            ballPos = penalty ? shot.rest : visualRest;
 
             // A big push from the wind gets its own callout when nothing else needs saying.
             if (text == null && !shot.putt && shot.windDrift.MagnitudeHorizontal() >= 1.3f)

@@ -13,6 +13,7 @@ namespace ColonyGolf
         Cup,     // drops in with a plink
         Bunker,  // thuds into sand with a puff
         Water,   // splashes and disappears
+        Lost,    // v1.2: disappears where it was lost (lost-ball surface), no splash
     }
 
     /// <summary>
@@ -172,6 +173,10 @@ namespace ColonyGolf
                     b.hidden = true;
                     GolfDefOf.ColonyGolf_Splash?.PlayOneShot(info);
                     FleckMaker.WaterSplash(b.rest, map, 1.2f, 2f);
+                    break;
+                case BallFinish.Lost:
+                    b.hidden = true;
+                    FleckMaker.ThrowDustPuffThick(at, map, 0.7f, new Color(0.55f, 0.45f, 0.35f));
                     break;
                 case BallFinish.Bunker:
                     GolfDefOf.ColonyGolf_SandThud?.PlayOneShot(info);

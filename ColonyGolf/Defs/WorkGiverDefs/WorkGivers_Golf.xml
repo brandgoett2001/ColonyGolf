@@ -10,6 +10,10 @@
     <verb>plant</verb>
     <gerund>planting</gerund>
     <scanCells>true</scanCells>
+    <!-- scanThings defaults to true. This work giver only looks at marked cells, so turn
+         thing scanning off: otherwise the game searches for work things with the default
+         ThingRequest(group Undefined), which throws "Invalid ThingRequest" (v1.2 fix). -->
+    <scanThings>false</scanThings>
     <directOrderable>true</directOrderable>
     <requiredCapacities>
       <li>Manipulation</li>

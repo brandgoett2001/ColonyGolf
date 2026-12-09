@@ -35,11 +35,11 @@
     </building>
   </ThingDef>
 
-  <!-- Hedge planter: a boxwood hedge that knocks down low balls. -->
+  <!-- Old v0.7 hedge building: a boxwood hedge that knocks down low balls. -->
   <ThingDef ParentName="BuildingBase">
     <defName>ColonyGolf_Hedge</defName>
     <label>golf hedge (old)</label>
-    <description>A leftover hedge from Colony Golf v0.7. New hedges are planted from the Golf tab and are real vanilla bushes, so they match the map's foliage, go leafless in winter and take snow. This old planter still knocks down low shots. It is no longer buildable.</description>
+    <description>A leftover hedge from Colony Golf v0.7. New hedges are planted from the Golf tab and are real vanilla bushes, so they match the map's foliage, go leafless in winter and take snow. This old boxwood hedge still knocks down low shots. It is no longer buildable.</description>
     <graphicData>
       <texPath>Things/Building/ColonyGolf/Hedge</texPath>
       <graphicClass>Graphic_Single</graphicClass>

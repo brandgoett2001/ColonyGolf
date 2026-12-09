@@ -55,6 +55,9 @@ namespace ColonyGolf
         public static ThoughtDef ColonyGolf_RelaxedAtClubhouse;
         public static SoundDef ColonyGolf_TreeHit;
         public static DesignationDef ColonyGolf_PlantFoliage;
+        // v1.2: separate orders per kind, so the order itself says tree or hedge.
+        public static DesignationDef ColonyGolf_PlantTree;
+        public static DesignationDef ColonyGolf_PlantHedge;
         public static JobDef ColonyGolf_PlantFoliageJob;
 
         // v0.8: weather and seasons.

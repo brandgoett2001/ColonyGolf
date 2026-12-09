@@ -113,6 +113,7 @@
 
 [h2]Recent changes[/h2]
 [list]
+[*] [b]1.2[/b]: fixed a red error from the golf tree and hedge planting work; golf hedges are now their own painted hedge; cleaner order markers; golf surface extension for other mods.
 [*] [b]1.1[/b]: optional guest golf for Hospitality and Hotels and Recreation, plus new mod settings.
 [*] [b]1.0.1[/b]: fixed a red error when building a golf bag rack.
 [*] [b]1.0[/b]: first Workshop release.

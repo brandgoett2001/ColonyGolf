@@ -71,7 +71,7 @@ def scoreboard():
     d.line((18, 110, w - 18, 110), fill=(90, 90, 90))
     rows = [
         ("1", "Shadow  (rival)", "F", "-2", "20", "Finished", GOLD, None, GREEN),
-        ("T2", "Brandon  (rival)", "5", "-1", "17", "Playing hole 6", TEXT, (60, 110, 60), GREEN),
+        ("T2", "Riley  (rival)", "5", "-1", "17", "Playing hole 6", TEXT, (60, 110, 60), GREEN),
         ("T2", "Mara", "4", "-1", "13", "Playing hole 5", TEXT, (60, 110, 60), GREEN),
         ("4", "Ollie", "4", "+2", "16", "Off the course (eating)", TEXT, None, RED),
         ("5", "Priya", "2", "+1", "8", "Playing hole 3", TEXT, (60, 110, 60), RED),
@@ -106,11 +106,11 @@ def letter():
     d.text((24, 22), "Shadow wins the golf tournament", font=f(22, True), fill=TEXT)
     body = [
         "Shadow wins golf tournament #2 at -2 (20 strokes)!",
-        "Bragging rights: Shadow finished ahead of rival Brandon.",
+        "Bragging rights: Shadow finished ahead of rival Riley.",
         "",
         "Final standings:",
         "  1. Shadow   -2   20",
-        "  2. Brandon   -1   21",
+        "  2. Riley   -1   21",
         "  3. Mara   E   22",
         "  4. Ollie   +3   25",
         "  5. Priya   +5   27",
