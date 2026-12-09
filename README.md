@@ -10,9 +10,11 @@ Works with RimWorld **1.6** and **1.7**. No other mods or DLC are required, and 
 
 ## What's new in v1.2
 
-- **Crash fix:** the golf tree and hedge planting work no longer throws a red "Invalid ThingRequest" error when other mods patch the work search.
-- **Golf hedges:** the Golf hedge tool plants its own clipped hedge plant (painted to match the game's style) instead of borrowing a vanilla bush, and it has its own order marker. Golf trees are still the game's own trees.
-- **Golf surfaces for other mods:** a small extension lets other mods mark any terrain or thing as fairway, rough, bunker, water hazard or lost ball. See [docs/MODDERS.md](docs/MODDERS.md).
+- **Fixed a red error** in the log from golf tree and hedge planting (reported with Smarter Construction installed).
+- **Fixed golf hedges** sometimes planting a tree instead.
+- **New golf hedge plant** with fresh painted art that matches RimWorld's style. Bushes, brambles and berry bushes are still in the right-click menu.
+- **Putts that end in water** now count as a water hazard.
+- **New for modders:** other mods can now mark their own terrain or objects as fairway, rough, bunker, water or lost ball. See [docs/MODDERS.md](docs/MODDERS.md).
 
 ## What's new in v1.1
 
